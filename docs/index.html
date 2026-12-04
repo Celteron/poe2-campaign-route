@@ -5,121 +5,713 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PoE2 Campaign Route</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#16130f);--card:light-dark(#fbf8f1,#211c16);--ink:light-dark(#1f1a14,#ece3d2);--muted:light-dark(#675b4b,#a89a85);--rule:light-dark(#d8ccb5,#3a3129);--accent:light-dark(#9a4a17,#e39252);--gem:light-dark(#0f7068,#4cc5b8);--boss:light-dark(#a3261e,#ff8d7f);--quest:light-dark(#3a52bd,#9aa8ff)}
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#16130f);--card:light-dark(#fbf8f1,#211c16);--ink:light-dark(#1f1a14,#ece3d2);--muted:light-dark(#675b4b,#a89a85);--rule:light-dark(#d8ccb5,#3a3129);--accent:light-dark(#9a4a17,#e39252);--gem:light-dark(#0f7068,#4cc5b8);--boss:light-dark(#a3261e,#ff8d7f);--quest:light-dark(#3a52bd,#9aa8ff);--gold:light-dark(#8a6200,#e3b448);--blue:light-dark(#1d5fa8,#7cb3ff);--violet:light-dark(#6b3fb0,#c4a2ff);--green:light-dark(#2f7a2f,#8fd18f);--top:56px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0}
-.lede{max-width:66ch;color:var(--muted);margin:.5em 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:22px 0 16px}
-button{font:inherit;min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+html{scroll-padding-top:calc(var(--top) + 52px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+button,.btn,summary{font:inherit;min-height:48px;padding:6px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label.check{display:inline-flex;gap:8px;align-items:center;min-height:48px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
 .grow{flex:1}
-.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
-.card h2{font-size:18px;font-variant:small-caps;letter-spacing:.02em;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.lv{font-size:13px;font-variant:normal;color:var(--muted);white-space:nowrap}
-.steps{margin:6px 0 0;padding-left:1.2em;list-style:"•  "}
-li{margin:.3em 0}
-li.opt{color:var(--muted)}
-li.opt::marker{content:"?  "}
-.hint{list-style:none;padding-left:0;margin:2px 0 0;font-size:14px;color:var(--muted)}
-.hint li::before{content:"↳ "}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted)}
+
+.top{position:sticky;top:0;z-index:5;height:var(--top);display:flex;align-items:center;gap:6px;padding:0 max(2vw,8px);background:var(--card);border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;margin-right:8px;white-space:nowrap}
+.top nav{display:flex;gap:4px}
+.top nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 12px;border-radius:6px;color:var(--ink);text-decoration:none}
+.top nav a[aria-current=page]{background:var(--bg);font-weight:600;box-shadow:inset 0 -3px 0 var(--accent)}
+.top .gh{border:0;background:none;padding:6px 10px;min-width:48px;justify-content:center}
+.menu{position:relative}
+.menu summary{list-style:none;border:0;background:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + 4px);display:grid;gap:4px;min-width:260px;padding:8px;background:var(--card);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px #0004}
+.menu-list button{justify-content:flex-start;border-color:transparent;background:none;text-align:left}
+.menu-list a{border-color:transparent;background:none}
+.menu-list button:hover,.menu-list a:hover{background:var(--bg)}
+.menu-list hr{border:0;border-top:1px solid var(--rule);margin:2px 0;width:100%}
+.menu-list p{margin:2px 14px 6px;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.brand,.gh .wide{display:none}}
+
+main{max-width:860px;margin:0 auto;padding:12px max(3vw,10px) 32px}
+main[hidden]{display:none}
+#view-edit{max-width:1240px}
+.notice{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.notice p{margin:0;flex:1 1 260px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.jump button{min-height:48px;padding:4px 12px;font-size:14px}
+.jump small{color:var(--muted)}
+
+.act{margin:0 0 16px}
+.act-head{position:sticky;top:var(--top);z-index:2;margin:0;background:var(--bg);padding:4px 0}
+.act-head button{width:100%;justify-content:space-between;font-size:18px;font-weight:700;background:var(--card)}
+.act-head .count{font-size:14px;font-weight:400;color:var(--muted)}
+.act-head .count.full{color:var(--green)}
+.act-head .chev{transition:transform .15s}
+.act-head button[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.zone-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:15px;margin:14px 0 4px;padding:0 4px;font-variant:small-caps;letter-spacing:.02em}
+.zone-head .lv{font-size:13px;font-variant:normal;letter-spacing:0;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.step+.step{border-top:1px solid var(--rule)}
+.step label{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:12px 12px 4px;min-height:48px;cursor:pointer}
+.step .main{display:block}
+.step:not(:has(.hints)) label{padding-bottom:12px}
+.step input{margin-top:1px}
+.step.done .main,.step.done .hints{opacity:.5}
+.step.done .main{text-decoration:line-through;text-decoration-color:var(--muted)}
+.step.current{box-shadow:inset 4px 0 0 var(--accent)}
+.step.current{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.hints{list-style:none;margin:0;padding:0 12px 10px 46px;font-size:14px;color:var(--muted)}
+.hints li::before{content:"↳ "}
+.tag{font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:0 7px;margin-left:6px;color:var(--muted);white-space:nowrap}
 .zone{font-weight:600;color:var(--accent)}
 .boss{font-weight:600;color:var(--boss)}
-.quest{color:var(--quest)}
-.ic{display:inline-block;font-size:12px;line-height:1;padding:3px 5px;border-radius:4px;border:1px solid var(--rule);vertical-align:1px;white-space:nowrap}
-.ic.reward{border-color:var(--gem);color:var(--gem)}
+.quest{color:var(--quest);font-weight:600}
+.npc-text{font-weight:600}
 .reward-text{color:var(--gem);font-weight:600}
-.note{color:var(--muted);font-size:14px}
+.ic{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:-3px}
+.ic svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic span{font-weight:600}
+.ic[role=img]{margin-right:3px}
+.ic-waypoint,.ic-portal{color:var(--blue)}.ic-checkpoint{color:var(--muted)}.ic-town{color:var(--green)}
+.ic-skill{color:var(--gem)}.ic-support{color:var(--blue)}.ic-spirit{color:var(--violet)}
+.ic-reward,.ic-exalted,.ic-regal,.ic-alchemy,.ic-artificer,.ic-jeweller,.ic-gemcutter{color:var(--gold)}
+.ic-flask{color:var(--boss)}.ic-rune,.ic-jewel,.ic-charm{color:var(--violet)}
 .empty{padding:24px;border:1px dashed var(--rule);border-radius:8px;color:var(--muted)}
-footer{border-top:1px solid var(--rule)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{color:var(--muted);font-size:14px}
+
+.ed-wrap{display:grid;grid-template-columns:110px 1fr;gap:10px}
+@media (max-width:640px){.ed-wrap{grid-template-columns:1fr}.ed-acts{flex-direction:row!important;flex-wrap:wrap}}
+.ed-acts{display:flex;flex-direction:column;gap:4px}
+.ed-acts button{font-size:14px;padding:4px 10px}
+.ed{display:grid;grid-template-columns:auto 1fr;height:min(70vh,720px);border:1px solid var(--rule);border-radius:8px;background:var(--card);overflow:hidden;font:13px/20px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ed pre,.ed textarea{margin:0;padding:8px 10px;font:inherit;tab-size:2;white-space:pre;overflow:hidden}
+.gutter{color:var(--muted);text-align:right;border-right:1px solid var(--rule);user-select:none;min-width:46px}
+.gutter .err{color:var(--boss);font-weight:700}
+.ed-area{position:relative;overflow:hidden}
+.ed-area pre,.ed-area textarea{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ed-area pre{padding-right:30px}
+.ed-area textarea{background:transparent;color:transparent;caret-color:var(--ink);resize:none;overflow:auto;outline:none}
+.ed-area textarea::selection{background:color-mix(in srgb,var(--accent) 35%,transparent);color:transparent}
+.ed:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.t-h1{color:var(--accent);font-weight:700}.t-h2{color:var(--accent)}.t-code{color:var(--ink);font-weight:700}
+.t-tag{color:var(--violet)}.t-flag{color:var(--gold);font-weight:700}.t-dash{color:var(--muted)}.t-comment{color:var(--muted);font-style:italic}
+.t-mk{color:var(--muted)}.t-zone{color:var(--accent)}.t-boss{color:var(--boss)}.t-quest{color:var(--quest)}.t-npc{font-weight:700}.t-reward{color:var(--gem)}.t-icon{color:var(--gem)}
+.t-bad{text-decoration:wavy underline var(--boss)}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.problems{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:4px;max-height:200px;overflow:auto}
+#summary{margin:0 0 10px}
+.problems button{width:100%;justify-content:flex-start;text-align:left;font-size:14px;border-color:var(--boss)}
+.ok{color:var(--green);font-weight:600}
+.help{margin:12px 0;font-size:14px}
+.help summary{display:inline-flex}
+.help code{font-size:13px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:9;max-width:92vw;overflow-wrap:anywhere}
+.toast:empty{display:none}
+footer{max-width:860px;margin:0 auto;padding:0 max(3vw,10px) 32px}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-<h1>PoE2 Campaign Route</h1>
-<p class="lede">An open, community-maintained route for Acts 1–4 of Path of Exile 2, one card per zone. Acts 5 and 6 of 1.0 are not in yet. Overlays such as Path of Levelling 2 read the same data.</p>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-waypoint" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5l3.5 5.5-3.5 5.5-3.5-5.5z"/></symbol>
+<symbol id="i-checkpoint" viewBox="0 0 24 24"><path d="M6 21V4h11l-2.5 4L17 12H6"/></symbol>
+<symbol id="i-portal" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.5" ry="9.5"/><ellipse cx="12" cy="12" rx="3" ry="5.5"/></symbol>
+<symbol id="i-town" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></symbol>
+<symbol id="i-npc" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9" stroke-width="1"/></symbol>
+<symbol id="i-rune" viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/><path d="M12 7.5v9M9.5 10.5l2.5 2 2.5-2"/></symbol>
+<symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="6"/><path d="M9.5 6.5L12 3l2.5 3.5z"/></symbol>
+<symbol id="i-amulet" viewBox="0 0 24 24"><path d="M5 3c0 5.5 3 8.5 7 8.5S19 8.5 19 3"/><circle cx="12" cy="16" r="4.5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3h5M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></symbol>
+<symbol id="i-charm" viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M12 6l6 3v5c0 3.5-2.7 6-6 7-3.3-1-6-3.5-6-7V9z"/></symbol>
+<symbol id="i-jewel" viewBox="0 0 24 24"><path d="M6.5 4h11L21 9l-9 12L3 9zM3 9h18M9 9l3 12 3-12"/></symbol>
+<symbol id="i-orb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 9.5a4 4 0 0 1 4-2.5"/></symbol>
+<symbol id="i-prism" viewBox="0 0 24 24"><path d="M12 3l9 16H3zM12 3v16"/></symbol>
+<symbol id="i-reward" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+</svg>
 
-<main class="band" style="padding-top:0"><div class="wrap">
-<div class="bar">
-<div id="acts" role="group" aria-label="Act"></div>
+<header class="top">
+<a class="brand" href="#/">PoE2 Campaign Route</a>
+<nav aria-label="Pages"><a href="#/" id="nav-route">Route</a><a href="#/edit" id="nav-edit">Edit route</a></nav>
 <span class="grow"></span>
-<div role="group" aria-label="Run type"><button type="button" id="league" aria-pressed="true">League start</button> <button type="button" id="twink" aria-pressed="false">Later runs</button></div>
-<label><input type="checkbox" id="opt" checked> Optional steps</label>
+<a class="btn gh" href="https://github.com/Celteron/poe2-campaign-route"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg><span class="wide">GitHub</span><span class="sr"> (project on GitHub)</span></a>
+<details class="menu" id="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+<div class="menu-list">
+<button type="button" id="m-current">Jump to the current step</button>
+<button type="button" id="m-reset">Reset progress…</button>
+<hr>
+<p>For overlays and other tools</p>
+<button type="button" id="m-download">Download route.json</button>
+<button type="button" id="m-copy">Copy link to route.json</button>
+<a class="btn" href="https://github.com/Celteron/poe2-campaign-route#json-format">route.json format</a>
+</div></details>
+</header>
+
+<main id="view-route">
+<div id="route-notice"></div>
+<div class="bar">
+<div class="seg" role="group" aria-label="Run type"><button type="button" id="league" aria-pressed="true">League start</button><button type="button" id="twink" aria-pressed="false">Later runs</button></div>
+<label class="check"><input type="checkbox" id="opt" checked> Optional steps</label>
+<span class="grow"></span>
+<button type="button" id="current">Current step</button>
 </div>
-<div class="cards" id="cards"><p class="empty">Loading the route…</p></div>
-<p class="note" style="margin-top:14px">The level range goes from the lowest character level with full experience up to the area level.</p>
-</div></main>
+<nav class="jump" id="jump" aria-label="Acts"></nav>
+<div id="list"><p class="empty">Loading the route…</p></div>
+<p class="note">Acts 1–4. Acts 5 and 6 of 1.0 are not in yet. Area level and the character levels with full experience are next to each zone.</p>
+</main>
 
-<footer class="band"><div class="wrap note">
+<main id="view-edit" hidden>
+<p>Change the route the way you play it. It is checked while you type and saved in this browser only. To share a fix with everyone, open a pull request on <a href="https://github.com/Celteron/poe2-campaign-route/tree/main/route">GitHub</a>.</p>
+<details class="help"><summary>How the text works</summary>
+<ul>
+<li><code># Act 1</code> starts an act, <code>## G1_2</code> a zone card (codes as in <a href="https://github.com/Celteron/poe2-campaign-route/blob/main/areas.json">areas.json</a>). <code>## G1_2 [league]</code> is a card for league starts only, <code>[twink]</code> for later runs.</li>
+<li><code>- </code> is a step, <code>- ? </code> an optional step, <code>- [league] </code> or <code>- [twink] </code> a step for one run type. <code>  - </code> (indented) is a hint.</li>
+<li><code>{zone:G1_4}</code> links a zone. The last zone link of a card is where the route goes next.</li>
+<li><code>{boss:Name}</code> <code>{npc:Name}</code> <code>{quest:Item}</code> <code>{reward:what you get}</code>; icons: <code>{wp}</code> <code>{cp}</code> <code>{tp}</code> <code>{town}</code> <code>{skill}</code> <code>{support}</code> <code>{spirit}</code> <code>{rune}</code> <code>{ring}</code> <code>{amulet}</code> <code>{flask}</code> <code>{charm}</code> <code>{jewel}</code> <code>{exalted}</code> <code>{regal}</code> <code>{alchemy}</code> <code>{artificer}</code> <code>{jeweller}</code> <code>{gemcutter}</code>. <code>//</code> starts a comment line.</li>
+</ul></details>
+<div class="ed-actions">
+<button type="button" id="e-save" disabled>Save and use</button>
+<button type="button" id="e-import" disabled>Import .txt</button>
+<button type="button" id="e-export" disabled>Export .txt</button>
+<button type="button" id="e-reset" disabled>Back to the official route…</button>
+<input type="file" id="e-file" accept=".txt,text/plain" hidden>
+</div>
+<p id="summary" aria-live="polite" class="muted">Loading…</p>
+<div id="status"></div>
+<div class="ed-wrap">
+<nav class="ed-acts" id="ed-acts" aria-label="Jump to act"></nav>
+<div>
+<div class="ed"><pre class="gutter" id="gutter" aria-hidden="true"></pre><div class="ed-area"><pre id="hl" aria-hidden="true"></pre><textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Route text" aria-describedby="summary" disabled></textarea></div></div>
+</div>
+</div>
+</main>
+
+<footer class="note">
 <p>Found a mistake or know a faster way? Edit the text files in <a href="https://github.com/Celteron/poe2-campaign-route/tree/main/route">route/</a> and open a pull request. The data is MIT licensed. Path of Exile 2 is a trademark of Grinding Gear Games; this project is not affiliated with them.</p>
-</div></footer>
+</footer>
+<div class="toast" id="toast" role="status"></div>
 
-<script>
-{
-const ICONS={waypoint:"WP",checkpoint:"CP",portal:"TP",town:"Town",npc:"NPC",skill:"Skill",support:"Support",spirit:"Spirit",rune:"Rune",ring:"Ring",amulet:"Amulet",flask:"Flask",charm:"Charm",jewel:"Jewel",exalted:"Exalt",regal:"Regal",alchemy:"Alch",artificer:"Artificer",jeweller:"Jeweller",gemcutter:"GCP",reward:"★"};
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-const state={act:0,run:"leaguestart",opt:true};
-try{const s=JSON.parse(localStorage.getItem("route-view")||"{}");if(Number.isInteger(s.act))state.act=s.act;if(s.run==="leaguestart"||s.run==="twinkrun")state.run=s.run;if(typeof s.opt==="boolean")state.opt=s.opt}catch(e){}
-const save=()=>{try{localStorage.setItem("route-view",JSON.stringify(state))}catch(e){}};
-let route=null;
+<script type="module">
+import { stepKeys, visibleSteps, currentStep, actProgress } from "./progress.js";
 
-function segments(list){
-  const f=document.createDocumentFragment();
-  list.forEach((s,i)=>{
-    if(s.kind==="text")f.append(el("span",list[i-1]&&list[i-1].kind==="icon"&&list[i-1].icon==="reward"?"reward-text":"",s.text));
-    else if(s.kind==="zone")f.append(el("span","zone",s.name));
-    else if(s.kind==="boss")f.append(el("span","boss",s.name));
-    else if(s.kind==="quest")f.append(el("span","quest",s.item));
-    else if(s.kind==="icon")f.append(el("span","ic "+s.icon,ICONS[s.icon]||s.icon)," ");
-  });
-  return f;
+const ICONS = {
+	waypoint: ["waypoint", "Waypoint"], checkpoint: ["checkpoint", "Checkpoint"], portal: ["portal", "Portal"],
+	town: ["town", "Town"], npc: ["npc", null, "NPC"], reward: ["reward", null, "Permanent reward"],
+	skill: ["gem", "Skill gem"], support: ["gem", "Support gem"], spirit: ["gem", "Spirit"],
+	rune: ["rune", "Rune"], ring: ["ring", "Ring"], amulet: ["amulet", "Amulet"], flask: ["flask", "Flask"],
+	charm: ["charm", "Charm"], jewel: ["jewel", "Jewel"], exalted: ["orb", "Exalted Orb"], regal: ["orb", "Regal Orb"],
+	alchemy: ["orb", "Orb of Alchemy"], artificer: ["orb", "Artificer's Orb"], jeweller: ["orb", "Jeweller's Orb"],
+	gemcutter: ["prism", "Gemcutter's Prism"],
+};
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+	const e = document.createElement(tag);
+	if (cls) e.className = cls;
+	if (text != null) e.textContent = text;
+	return e;
+};
+const load = (key, fallback) => {
+	try {
+		const value = JSON.parse(localStorage.getItem(key) ?? "null");
+		return value ?? fallback;
+	} catch {
+		return fallback;
+	}
+};
+const store = (key, value) => {
+	try {
+		if (value === null) localStorage.removeItem(key);
+		else localStorage.setItem(key, JSON.stringify(value));
+	} catch {}
+};
+let toastTimer = 0;
+const toast = (text) => {
+	$("toast").textContent = text;
+	clearTimeout(toastTimer);
+	toastTimer = setTimeout(() => ($("toast").textContent = ""), 3500);
+};
+const download = (name, text, type) => {
+	const url = URL.createObjectURL(new Blob([text], { type }));
+	const a = el("a");
+	a.href = url;
+	a.download = name;
+	a.click();
+	setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+const saved = load("route-view", {});
+const view = {
+	run: saved.run === "twinkrun" ? "twinkrun" : "leaguestart",
+	opt: typeof saved.opt === "boolean" ? saved.opt : true,
+	closed: Array.isArray(saved.closed) ? saved.closed.filter(Number.isInteger) : [],
+};
+const savedDone = load("route-done", []);
+const done = new Set(Array.isArray(savedDone) ? savedDone.filter((k) => typeof k === "string") : []);
+const saveView = () => store("route-view", view);
+const loadCustom = () => {
+	const value = load("route-custom", null);
+	return typeof value === "string" ? value : null;
+};
+const saveDone = () => store("route-done", [...done]);
+
+let official = null;
+let route = null;
+let keys = [];
+let source = null;
+let compiler = null;
+
+function icon(name) {
+	const [symbol, label, spoken] = ICONS[name] ?? [null, name];
+	const span = el("span", `ic ic-${name}`);
+	span.title = label ?? spoken;
+	if (symbol) {
+		const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+		svg.setAttribute("aria-hidden", "true");
+		const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+		use.setAttribute("href", `#i-${symbol}`);
+		svg.append(use);
+		span.append(svg);
+	}
+	if (label) span.append(el("span", null, label));
+	else {
+		span.setAttribute("role", "img");
+		span.setAttribute("aria-label", spoken);
+	}
+	return span;
 }
-const matches=v=>v==="all"||v===state.run;
 
-function render(){
-  document.querySelectorAll("#acts button").forEach((b,i)=>b.setAttribute("aria-pressed",i===state.act));
-  document.getElementById("league").setAttribute("aria-pressed",state.run==="leaguestart");
-  document.getElementById("twink").setAttribute("aria-pressed",state.run==="twinkrun");
-  document.getElementById("opt").checked=state.opt;
-  const box=document.getElementById("cards");box.replaceChildren();
-  route.pages.forEach(p=>{
-    if(p.act!==state.act||!matches(p.variant))return;
-    const steps=p.steps.filter(s=>matches(s.variant)&&(state.opt||!s.optional));
-    if(!steps.length)return;
-    const area=route.areas[p.zone]||{name:p.zone};
-    const card=el("article","card"),h=el("h2",null,area.name);
-    if(area.areaLevel)h.append(el("span","lv",`area ${area.areaLevel} · full XP ${area.recommendedLevel.label}`));
-    const ol=el("ul","steps");
-    steps.forEach(s=>{
-      const li=el("li",s.optional?"opt":"");if(s.optional)li.append(el("span","sr","optional: "));li.append(segments(s.segments));
-      if(s.hints.length){const ul=el("ul","hint");s.hints.forEach(hn=>{const h2=el("li");h2.append(segments(hn));ul.append(h2)});li.append(ul)}
-      ol.append(li);
-    });
-    card.append(h,ol);box.append(card);
-  });
-  if(!box.children.length)box.append(el("p","empty","Nothing for this act yet."));
+function segments(list) {
+	const f = document.createDocumentFragment();
+	list.forEach((s, i) => {
+		const before = list[i - 1];
+		if (s.kind === "text") {
+			const cls = before?.kind === "icon" ? (before.icon === "reward" ? "reward-text" : before.icon === "npc" ? "npc-text" : "") : "";
+			f.append(cls ? el("span", cls, s.text) : document.createTextNode(s.text));
+		} else if (s.kind === "zone") f.append(el("span", "zone", s.name));
+		else if (s.kind === "boss") f.append(el("span", "boss", s.name));
+		else if (s.kind === "quest") f.append(el("span", "quest", s.item));
+		else if (s.kind === "icon") f.append(icon(s.icon));
+	});
+	return f;
 }
 
-fetch("route.json").then(r=>{if(!r.ok)throw new Error("missing");return r.json()}).then(data=>{
-  if(!data||!Array.isArray(data.acts)||!Array.isArray(data.pages)||typeof data.areas!=="object")throw new Error("broken");
-  route=data;
-  if(!(state.act>=0&&state.act<route.acts.length))state.act=0;
-  const acts=document.getElementById("acts");
-  route.acts.forEach((a,i)=>{const b=el("button",null,a.name);b.type="button";b.addEventListener("click",()=>{state.act=i;save();render()});acts.append(b," ")});
-  render();
-}).catch(e=>{document.getElementById("cards").replaceChildren(el("p","empty",e.message==="missing"?"The route could not be loaded. Open the page through GitHub Pages or a local web server, not as a file.":"The route file is broken. Please open an issue on GitHub."))});
-document.getElementById("league").addEventListener("click",()=>{state.run="leaguestart";save();if(route)render()});
-document.getElementById("twink").addEventListener("click",()=>{state.run="twinkrun";save();if(route)render()});
-document.getElementById("opt").addEventListener("change",e=>{state.opt=e.target.checked;save();if(route)render()});
+function validRoute(data) {
+	return data && Array.isArray(data.acts) && Array.isArray(data.pages) && data.areas && typeof data.areas === "object";
 }
+
+function useRoute(next) {
+	route = next;
+	keys = stepKeys(route);
+	renderRoute();
+}
+
+function renderNotice() {
+	const box = $("route-notice");
+	box.replaceChildren();
+	if (route === official) return;
+	const n = el("div", "notice");
+	n.append(el("p", null, "You are using your own route from this browser."));
+	const edit = el("a", "btn", "Edit it");
+	edit.href = "#/edit";
+	const back = el("button", null, "Use the official route");
+	back.type = "button";
+	back.addEventListener("click", useOfficial);
+	n.append(edit, back);
+	box.append(n);
+}
+
+function renderRoute() {
+	if (!route) return;
+	$("league").setAttribute("aria-pressed", view.run === "leaguestart");
+	$("twink").setAttribute("aria-pressed", view.run === "twinkrun");
+	$("opt").checked = view.opt;
+	renderNotice();
+	const list = $("list");
+	const jump = $("jump");
+	list.replaceChildren();
+	jump.replaceChildren();
+	route.acts.forEach((act, actIndex) => {
+		const section = el("section", "act");
+		section.id = `act-${actIndex}`;
+		const head = el("h2", "act-head");
+		const toggle = el("button");
+		toggle.type = "button";
+		const open = !view.closed.includes(actIndex);
+		toggle.setAttribute("aria-expanded", open);
+		toggle.setAttribute("aria-controls", `act-body-${actIndex}`);
+		const chev = el("span", "chev", "▾");
+		chev.setAttribute("aria-hidden", "true");
+		const name = el("span", null, act.name);
+		name.prepend(chev, " ");
+		toggle.append(name, el("span", "count"));
+		toggle.addEventListener("click", () => {
+			const nowOpen = toggle.getAttribute("aria-expanded") !== "true";
+			toggle.setAttribute("aria-expanded", nowOpen);
+			body.hidden = !nowOpen;
+			view.closed = nowOpen ? view.closed.filter((i) => i !== actIndex) : [...view.closed, actIndex];
+			saveView();
+		});
+		head.append(toggle);
+		const body = el("div");
+		body.id = `act-body-${actIndex}`;
+		body.hidden = !open;
+		route.pages.forEach((page, pageIndex) => {
+			if (page.act !== actIndex) return;
+			const steps = visibleSteps(page, view.run, view.opt);
+			if (!steps.length) return;
+			const area = route.areas[page.zone] ?? { name: page.zone };
+			const zoneHead = el("h3", "zone-head", area.name);
+			if (area.areaLevel) zoneHead.append(el("span", "lv", `area ${area.areaLevel} · full XP ${area.recommendedLevel?.label ?? ""}`));
+			const ul = el("ul", "steps");
+			for (const { step, index } of steps) {
+				const key = keys[pageIndex][index];
+				const li = el("li", "step");
+				li.dataset.key = key;
+				const label = el("label");
+				const box = el("input");
+				box.type = "checkbox";
+				box.checked = done.has(key);
+				box.addEventListener("change", () => {
+					if (box.checked) done.add(key);
+					else done.delete(key);
+					saveDone();
+					updateProgress();
+				});
+				const main = el("span", "main");
+				main.append(segments(step.segments));
+				if (step.optional) main.append(el("span", "tag", "optional"));
+				label.append(box, main);
+				li.append(label);
+				if (step.hints.length) {
+					const hints = el("ul", "hints");
+					for (const hint of step.hints) {
+						const h = el("li");
+						h.append(segments(hint));
+						hints.append(h);
+					}
+					li.append(hints);
+				}
+				ul.append(li);
+			}
+			body.append(zoneHead, ul);
+		});
+		if (!body.children.length) body.append(el("p", "empty", "Nothing for this act yet."));
+		section.append(head, body);
+		list.append(section);
+		const j = el("button");
+		j.type = "button";
+		j.dataset.act = actIndex;
+		j.append(act.name, " ", el("small"));
+		j.addEventListener("click", () => openAct(actIndex, true));
+		jump.append(j);
+	});
+	updateProgress();
+}
+
+function openAct(actIndex, scroll) {
+	const toggle = document.querySelector(`#act-${actIndex} .act-head button`);
+	if (toggle && toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+	if (scroll) $(`act-${actIndex}`)?.scrollIntoView({ block: "start" });
+}
+
+function updateProgress() {
+	const now = currentStep(route, keys, done, view.run, view.opt);
+	const currentKey = now ? keys[now.page][now.step] : null;
+	document.querySelectorAll("#list .step").forEach((li) => {
+		li.classList.toggle("done", done.has(li.dataset.key));
+		const isCurrent = li.dataset.key === currentKey;
+		li.classList.toggle("current", isCurrent);
+		if (isCurrent) li.setAttribute("aria-current", "step");
+		else li.removeAttribute("aria-current");
+	});
+	route.acts.forEach((_, actIndex) => {
+		const { done: d, total } = actProgress(route, keys, actIndex, done, view.run, view.opt);
+		const text = total ? `${d} / ${total}` : "";
+		const count = document.querySelector(`#act-${actIndex} .count`);
+		if (count) {
+			count.textContent = d === total && total ? `✓ ${text}` : text;
+			count.classList.toggle("full", d === total && total > 0);
+		}
+		const small = document.querySelector(`#jump [data-act="${actIndex}"] small`);
+		if (small) small.textContent = text;
+	});
+}
+
+function jumpToCurrent() {
+	const now = currentStep(route, keys, done, view.run, view.opt);
+	if (!now) return toast("Every step is done. Well run!");
+	openAct(route.pages[now.page].act, false);
+	const li = document.querySelector(`#list .step[data-key="${keys[now.page][now.step]}"]`);
+	li?.scrollIntoView({ block: "center" });
+	li?.querySelector("input")?.focus({ preventScroll: true });
+}
+
+function resetProgress() {
+	if (!confirm("Untick every step? This can't be undone.")) return;
+	done.clear();
+	saveDone();
+	updateProgress();
+	toast("Progress reset.");
+}
+
+function useOfficial() {
+	if (!official || !confirm("Throw away your own route and use the official one?")) return;
+	store("route-custom", null);
+	useRoute(official);
+	if (source && !text.disabled) setText(source.text);
+	toast("Using the official route again.");
+}
+
+async function loadEditor() {
+	if (compiler) return true;
+	try {
+		const [mod, res] = await Promise.all([import("./compile.js"), fetch("source.json")]);
+		if (!res.ok) throw new Error("missing");
+		const data = await res.json();
+		if (typeof data?.text !== "string" || !data.areas || typeof data.areas !== "object") throw new Error("broken");
+		compiler = mod;
+		source = data;
+		return true;
+	} catch {
+		$("summary").textContent = "The editor could not be loaded. Open the page through GitHub Pages or a local web server.";
+		return false;
+	}
+}
+
+const compileText = (text) => compiler.compileRoute([{ file: "route.txt", text }], source.areas, source.version);
+
+async function start() {
+	try {
+		const res = await fetch("route.json");
+		if (!res.ok) throw new Error("missing");
+		const data = await res.json();
+		if (!validRoute(data)) throw new Error("broken");
+		official = data;
+	} catch (e) {
+		$("list").replaceChildren(el("p", "empty", e.message === "missing" ? "The route could not be loaded. Open the page through GitHub Pages or a local web server, not as a file." : "The route file is broken. Please open an issue on GitHub."));
+		return;
+	}
+	const custom = loadCustom();
+	if (custom !== null && (await loadEditor())) {
+		const { route: own, errors } = compileText(custom);
+		if (!errors.length) return useRoute(own);
+		useRoute(official);
+		toast("Your saved route has mistakes after an update, showing the official route. Fix it under Edit route.");
+		return;
+	}
+	useRoute(official);
+}
+
+const text = $("text");
+const hl = $("hl");
+const gutter = $("gutter");
+let lastErrors = [];
+let compileTimer = 0;
+const LINE = 20;
+
+const TOKEN = /\{([a-z]+)(?::([^}]*))?\}/g;
+function inline(target, raw) {
+	let last = 0;
+	for (const m of raw.matchAll(TOKEN)) {
+		target.append(raw.slice(last, m.index));
+		last = m.index + m[0].length;
+		const [, name, value] = m;
+		const known = value === undefined ? (Object.hasOwn(ICONS, name) && name !== "npc" && name !== "reward") || ["wp", "cp", "tp"].includes(name) : ["zone", "boss", "quest", "npc", "reward"].includes(name);
+		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim()));
+		const wrap = el("span", bad ? "t-bad" : "");
+		wrap.append(el("span", "t-mk", value === undefined ? "{" : `{${name}:`));
+		wrap.append(el("span", value === undefined ? "t-icon" : `t-${name}`, value === undefined ? name : value));
+		wrap.append(el("span", "t-mk", "}"));
+		target.append(wrap);
+	}
+	target.append(raw.slice(last));
+}
+
+function highlight() {
+	const lines = text.value.split("\n");
+	const f = document.createDocumentFragment();
+	lines.forEach((line, i) => {
+		if (i) f.append("\n");
+		let m;
+		if (/^\s*\/\//.test(line)) f.append(el("span", "t-comment", line));
+		else if ((m = /^(##)(\s+)(\S+)(.*)$/.exec(line))) {
+			const code = el("span", Object.hasOwn(source.areas, m[3]) ? "t-code" : "t-code t-bad", m[3]);
+			f.append(el("span", "t-h2", m[1]), m[2], code, el("span", "t-tag", m[4]));
+		} else if (/^#(\s|$)/.test(line)) f.append(el("span", "t-h1", line));
+		else if ((m = /^(\s*)(-)(.*)$/.exec(line))) {
+			f.append(m[1], el("span", "t-dash", m[2]));
+			let rest = m[3];
+			let flag;
+			while ((flag = /^(\s+)(\?|\[[^\]]*\])/.exec(rest))) {
+				f.append(flag[1], el("span", flag[2] === "?" ? "t-flag" : "t-tag", flag[2]));
+				rest = rest.slice(flag[0].length);
+			}
+			inline(f, rest);
+		} else f.append(line);
+	});
+	f.append("\n ");
+	hl.replaceChildren(f);
+	const errLines = new Set(lastErrors.map((e) => e.line));
+	const g = document.createDocumentFragment();
+	for (let i = 1; i <= lines.length; i++) {
+		if (i > 1) g.append("\n");
+		g.append(errLines.has(i) ? el("span", "err", String(i)) : String(i));
+	}
+	g.append("\n ");
+	gutter.replaceChildren(g);
+	const acts = $("ed-acts");
+	acts.replaceChildren();
+	lines.forEach((line, i) => {
+		if (!/^#\s+\S/.test(line)) return;
+		const b = el("button", null, line.replace(/^#\s+/, ""));
+		b.type = "button";
+		b.addEventListener("click", () => goToLine(i + 1, true));
+		acts.append(b);
+	});
+	syncScroll();
+}
+
+function syncScroll() {
+	hl.scrollTop = gutter.scrollTop = text.scrollTop;
+	hl.scrollLeft = text.scrollLeft;
+}
+
+function goToLine(line, top) {
+	const lines = text.value.split("\n");
+	const start = lines.slice(0, line - 1).reduce((sum, l) => sum + l.length + 1, 0);
+	text.focus({ preventScroll: true });
+	text.setSelectionRange(start, start + (lines[line - 1]?.length ?? 0));
+	text.scrollTop = top ? (line - 1) * LINE : Math.max(0, (line - 1) * LINE - text.clientHeight / 2);
+	syncScroll();
+}
+
+function check() {
+	const { route: built, errors } = compileText(text.value);
+	lastErrors = errors.map((message) => {
+		const m = /^route\.txt:(\d+): (.*)$/.exec(message);
+		return m ? { line: Number(m[1]), message: m[2] } : { line: 0, message };
+	});
+	const status = $("status");
+	status.replaceChildren();
+	const summary = $("summary");
+	const savedText = loadCustom() ?? source.text;
+	summary.className = errors.length ? "" : "ok";
+	summary.textContent = errors.length
+		? `${errors.length} mistake${errors.length === 1 ? "" : "s"}, fix them to save:`
+		: text.value === savedText ? "No mistakes found." : "No mistakes found. Save to use your changes.";
+	if (errors.length) {
+		const ul = el("ul", "problems");
+		for (const e of lastErrors.slice(0, 50)) {
+			const li = el("li");
+			const b = el("button", null, e.line ? `Line ${e.line}: ${e.message}` : e.message);
+			b.type = "button";
+			if (e.line) b.addEventListener("click", () => goToLine(e.line, false));
+			li.append(b);
+			ul.append(li);
+		}
+		status.append(ul);
+	}
+	$("e-save").disabled = errors.length > 0 || text.value === savedText;
+	highlight();
+	return { built, errors };
+}
+
+function setText(value) {
+	text.value = value;
+	check();
+}
+
+async function openEditor() {
+	if (!(await loadEditor())) return;
+	if (text.disabled) {
+		for (const id of ["text", "e-import", "e-export", "e-reset"]) $(id).disabled = false;
+		setText(loadCustom() ?? source.text);
+	}
+}
+
+text.addEventListener("input", () => {
+	highlight();
+	clearTimeout(compileTimer);
+	compileTimer = setTimeout(check, 250);
+});
+text.addEventListener("scroll", syncScroll);
+window.addEventListener("beforeunload", (e) => {
+	if (source && !text.disabled && text.value !== (loadCustom() ?? source.text)) e.preventDefault();
+});
+
+$("e-save").addEventListener("click", () => {
+	const { built, errors } = check();
+	if (errors.length || !official) return;
+	if (text.value === source.text) {
+		store("route-custom", null);
+		useRoute(official);
+	} else {
+		store("route-custom", text.value);
+		useRoute(built);
+	}
+	check();
+	toast("Saved. The route view uses your version now.");
+});
+$("e-reset").addEventListener("click", useOfficial);
+$("e-export").addEventListener("click", () => download("poe2-route.txt", text.value, "text/plain"));
+$("e-import").addEventListener("click", () => $("e-file").click());
+$("e-file").addEventListener("change", async (e) => {
+	const file = e.target.files?.[0];
+	e.target.value = "";
+	if (!file) return;
+	if (file.size > 1_000_000) return toast("That file is too large for a route.");
+	setText((await file.text()).replace(/\r\n?/g, "\n"));
+	toast("Imported. Check it and save to use it.");
+});
+
+$("league").addEventListener("click", () => { view.run = "leaguestart"; saveView(); renderRoute(); });
+$("twink").addEventListener("click", () => { view.run = "twinkrun"; saveView(); renderRoute(); });
+$("opt").addEventListener("change", (e) => { view.opt = e.target.checked; saveView(); renderRoute(); });
+$("current").addEventListener("click", () => route && jumpToCurrent());
+const closeMenu = () => $("menu").removeAttribute("open");
+$("m-current").addEventListener("click", () => {
+	closeMenu();
+	if (location.hash === "#/edit") history.pushState(null, "", "#/");
+	showView();
+	if (route) jumpToCurrent();
+});
+$("m-reset").addEventListener("click", () => { closeMenu(); if (route) resetProgress(); });
+$("m-download").addEventListener("click", () => { closeMenu(); if (route) download("route.json", JSON.stringify(route, null, "\t"), "application/json"); });
+$("m-copy").addEventListener("click", async () => {
+	closeMenu();
+	const url = new URL("route.json", location.href).href;
+	try {
+		await navigator.clipboard.writeText(url);
+		toast("Link copied.");
+	} catch {
+		toast(url);
+	}
+});
+document.addEventListener("click", (e) => { if (!$("menu").contains(e.target)) closeMenu(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("menu").open) { closeMenu(); $("menu").querySelector("summary").focus(); } });
+
+function showView() {
+	const edit = location.hash === "#/edit";
+	$("view-route").hidden = edit;
+	$("view-edit").hidden = !edit;
+	for (const [id, active] of [["nav-route", !edit], ["nav-edit", edit]]) {
+		if (active) $(id).setAttribute("aria-current", "page");
+		else $(id).removeAttribute("aria-current");
+	}
+	if (edit) openEditor();
+}
+window.addEventListener("hashchange", showView);
+showView();
+start();
 </script>
 </body>
 </html>
