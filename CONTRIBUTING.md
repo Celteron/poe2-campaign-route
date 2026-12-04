@@ -26,8 +26,7 @@ Not in yet. A good first pull request: an `areas.json` entry per zone with code,
 
 ```
 npm ci
-npm run build
 npm run check
 ```
 
-Commit `docs/route.json` together with your text change. The check fails if it is out of date.
+Only commit the text files, `route.json` is built when the change is merged. Please also read the [AI policy](AI_POLICY.md).

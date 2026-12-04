@@ -13,15 +13,7 @@ export function buildRoute(): { json: string; route: Route; errors: string[] } {
 		.sort((a, b) => parseInt(a.slice(3)) - parseInt(b.slice(3)))
 		.map((name) => ({ file: `route/${name}`, text: readFileSync(new URL(`route/${name}`, root), "utf-8") }));
 	const { route, errors } = compileRoute(files, areas, version);
-	return { json: JSON.stringify(route, null, "\t") + "\n", route, errors };
-}
-
-export function builtRouteIsCurrent(json: string): boolean {
-	try {
-		return readFileSync(output, "utf-8") === json;
-	} catch {
-		return false;
-	}
+	return { json: JSON.stringify(route), route, errors };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -30,12 +22,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 		console.error(errors.join("\n"));
 		process.exit(1);
 	}
-	if (process.argv.includes("--check")) {
-		if (!builtRouteIsCurrent(json)) {
-			console.error("docs/route.json is out of date, run: npm run build");
-			process.exit(1);
-		}
-	} else {
-		writeFileSync(output, json);
-	}
+	writeFileSync(output, json);
 }

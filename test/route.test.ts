@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildRoute, builtRouteIsCurrent } from "../src/build.ts";
+import { buildRoute } from "../src/build.ts";
 import type { Area, Segment } from "../src/compile.ts";
 
-const { json, route, errors } = buildRoute();
+const { route, errors } = buildRoute();
 
 test("the route compiles without mistakes", () => {
 	assert.deepEqual(errors, []);
@@ -31,8 +31,4 @@ test("the last page says where the route ends", () => {
 	const last = route.pages.at(-1);
 	const text = last?.steps.flatMap((step) => step.segments.map((s) => (s.kind === "text" ? s.text : ""))).join("");
 	assert.match(text ?? "", /act 5/i);
-});
-
-test("docs/route.json is built from the current route files", () => {
-	assert.ok(builtRouteIsCurrent(json), "run: npm run build");
 });
