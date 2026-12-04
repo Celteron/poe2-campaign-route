@@ -1,0 +1,139 @@
+# Act 3
+
+## G3_1
+- ? kill {boss:Rootdredge}: {skill}
+- ? Azak campfire basket, two rares guard it: {jeweller}
+- go through the middle, the exit is on the edge, mostly over a bridge
+- enter {zone:G3_TOWN}
+
+## G3_TOWN
+- click {npc:Oswald}, exit to character select: skips his walk
+- enter {zone:G3_3}
+
+## G3_3
+- ? camp chest: rare gloves
+- kill {boss:Mighty Silverfist}: {reward:+2 weapon set points}
+  - badly placed? {cp} respawn resets him
+- follow the snakes on the ground to {zone:G3_4}
+
+## G3_4
+- find the corpse: {quest:Venom Vial}
+  - sarcophagi: {support}; Abyss: Gnawed Collarbone
+- leave by the corpse exit to {zone:G3_3}
+
+## G3_3
+- enter {zone:G3_2_1}, it is close to the crypts exit
+
+## G3_2_1
+- ? camp chest: rare boots
+- head to where the sand turns to jungle, the camp NPC marks the Wetlands
+- enter {zone:G3_5}
+
+## G3_5
+- take the {wp}, {tp} to {zone:G3_TOWN}
+
+## G3_TOWN
+- {npc:Servi}: vial, {reward:pick stun threshold, ailment threshold or mana regen}
+  - the pick is permanent
+- {tp} to {zone:G3_5}
+
+## G3_5
+- step into {zone:G3_10_AIRLOCK} for its {wp}
+- kill {boss:Xyclucian} {cp}: {quest:Inscribed Ultimatum}, {skill}
+  - he jumps on pillars: hit the pillar to knock him off
+  - exit mostly on the left edge, the world map shows the Machinarium side
+- enter {zone:G3_6_1}
+
+## G3_6_1
+- get a {quest:Soul Core} for the altar, two more for the locked exit
+  - cores are lost on respawn, death or leaving
+- Blackjaw, mostly near the exit: {reward:+10% fire res}
+- enter {zone:G3_6_2}
+
+## G3_6_2
+- find two {quest:Soul Cores} for the two generators
+  - before you pick one up, {cp} respawn near a generator to fish for a closer core
+- kill {boss:Zicoatl}: {quest:Large Soul Core}, {skill}
+- {wp} to {zone:G3_3}
+
+## G3_3
+- put the core into the stone altar
+- enter {zone:G3_2_2}
+
+## G3_2_2
+- walk over the plates, take the {wp}, pull the lever at the far end
+  - lieutenant near a {cp}: caster weapon; Servi's son: rare belt
+- {cp} travel back to the {wp}, enter {zone:G3_7}
+
+## G3_7
+- ? light the braziers: fire res and rarity for the zone
+- kill {boss:Ignagduk}: {reward:+30 spirit}, {spirit} gem
+  - up and left, up and right when mirrored; the arena is at the top
+  - behind on level? clear the brazier packs, {cp} respawn, repeat
+- {tp} to {zone:G3_TOWN}
+
+## G3_TOWN
+- {npc:Servi}: spear for an {artificer} and a {charm}, take Thawing if you have none
+- {wp} to {zone:G3_10_AIRLOCK} for the Trial of Chaos
+
+## G3_10_AIRLOCK
+- Trial of Chaos: {reward:ascendancy points 3 and 4}
+  - killing rares lowers the timer, click the altar before you leave
+- {tp} to {zone:G3_TOWN}
+
+## G3_TOWN
+- [league] ? check the vendors
+- go down to {npc:Alva}, enter {zone:G3_8}
+
+## G3_8
+- follow the road: bottom path, straight right, up when forced
+  - door rooms: rare chests; four idols sell for 10 to 20k gold
+- enter {zone:G3_9}
+
+## G3_9
+- ? Frost Cores open the stone altars: {support}, rare {ring}
+  - cores are lost on respawn, death or leaving
+- kill {boss:Mektul}: kite him away from his molten gold
+- {wp} to {zone:G3_8}
+
+## G3_8
+- enter {zone:G3_11}
+
+## G3_11
+- kill {boss:The Queen of Filth} at the far end
+  - be in melee range when she rolls in, or she rolls at you
+- ? three mushrooms to the cauldron: flask quality
+- {tp} to {zone:G3_TOWN}
+
+## G3_TOWN
+- {npc:Oswald}: reforge bench
+- [league] ? check the vendors
+- {wp} to {zone:G3_8}, then the door to {zone:G3_12}
+
+## G3_12
+- floor 1: stairs mostly in the far corner past the sun; floor 2: Pounce over the crack
+- kill {boss:Ketzuli}: {skill}
+- {tp} on Alva's first line to {zone:G3_TOWN}
+
+## G3_TOWN
+- {npc:Alva}: through the gateway, take the stairs to {zone:G3_14}
+
+## G3_14
+- kill every Vaal Goliath for the {quest:Sacrificial Heart}
+  - only goliaths drop it; plan b is the second half of Aggorat
+- kill {boss:Viper Napuatzi}
+  - take the road right when it splits, else down; Pounce in wolf form into the arena
+- enter {zone:G3_16}
+
+## G3_16
+- stab the heart at the altar on an alcove edge: {reward:+2 weapon set points}
+- follow the red canal to {zone:G3_17}
+
+## G3_17
+- kill {boss:Doryani}: bring lightning res, run circles in phase 2
+  - three mazes joined by bridges, he is across from the entrance
+- {tp} to {zone:G3_TOWN}
+
+## G3_TOWN
+- {npc:Doryani}, exit to character select right after the cutscene: skips the sleep
+- {npc:Alva}: sail to {zone:G4_TOWN}

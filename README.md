@@ -1,0 +1,68 @@
+# PoE2 Campaign Route
+
+An open, community-maintained route through the Path of Exile 2 campaign. One card per zone: what to do, where to go next, the permanent rewards and the tricks that save time.
+
+**Read it online:** https://celteron.github.io/poe2-campaign-route/
+
+**Use it in a tool:** [`docs/route.json`](docs/route.json). [Path of Levelling 2](https://github.com/Kami-Guru/path-of-levelling-2) shows it as an in-game act tracker.
+
+## Status
+
+- Acts 1–4, written for 0.5.5. To be re-checked against the 1.0 patch notes and in-game.
+- Acts 5 and 6 (1.0, 11 Dec 2026) are not in yet. Help is very welcome.
+- The Interludes are gone in 1.0, so they are not part of the route.
+
+## How the route is written
+
+The route lives in plain text, one file per act in [`route/`](route/). A build step turns it into `docs/route.json` and checks it.
+
+```
+# Act 1
+
+## G1_2
+- ? camp chest: {skill}
+- kill {boss:Beira} {cp}: {reward:+10% cold res}
+  - hug the wall: camp, burrow and Beira all lie on the way
+- enter {zone:G1_4}
+```
+
+- `## G1_2` starts a card for the zone with that code (see [`areas.json`](areas.json)). Add `[league]` or `[twink]` for a card that only league starts or later runs need.
+- `- ` is a step, `- ? ` an optional one, `- [league] ` or `- [twink] ` a step for one run type.
+- An indented `  - ` is a hint under the step above.
+- `{zone:CODE}` links a zone. **The last zone link in the steps of a card is where the route goes next**: entering that zone moves the overlay to the next card. Links in hints never count, links in optional steps do.
+- A side trip may link other zones before the exit step, but never the target zone itself: the overlay would skip ahead the moment you step in. The build reports that.
+- `{boss:Name}`, `{npc:Name}`, `{quest:Item}`, `{reward:what you get}` mark bosses, NPCs, quest items and permanent rewards.
+- `{wp}` `{cp}` `{tp}` are waypoint, checkpoint and portal, `{town}` `{npc}` `{reward}` work on their own too. Item icons: `{skill}` `{support}` `{spirit}` `{rune}` `{ring}` `{amulet}` `{flask}` `{charm}` `{jewel}` `{exalted}` `{regal}` `{alchemy}` `{artificer}` `{jeweller}` `{gemcutter}`.
+- Lines starting with `//` are comments.
+
+The build stops on mistakes and names the file and line. It also checks that every card leads into the next one for both run types, so an overlay following the route can never get stuck.
+
+## Build and check
+
+Needs Node.js 22.18 or newer.
+
+```
+npm ci
+npm run build   # writes docs/route.json
+npm run check   # types, tests, and docs/route.json is up to date
+```
+
+## JSON format
+
+`docs/route.json` uses the leveling guide format of Path of Levelling 2 (schema version 1):
+
+- `acts`: `[{ "name": "Act 1" }, ...]`
+- `pages`: one per card, with `act` (index into `acts`), `zone`, `variant` (`all`, `leaguestart` or `twinkrun`) and `steps`
+- each step has `segments`, `hints` (lists of segments), `optional` and `variant`
+- a segment is `text`, `zone` (`code`, `name`), `boss`, `quest` (`item`) or `icon` (`icon`); NPCs and rewards are an icon followed by a text segment
+- `areas`: by zone code, the `name`, the `areaLevel` when the route gets there (hub zones like Keth gain levels as you clear their neighbours) and a `recommendedLevel` (`min`, `max`, `label`): from the lowest character level whose safe range (3 + character level / 16) still reaches the area level, up to the area level
+
+## Sources and credits
+
+Paraphrased from public guides and runs, nothing copied: Angormus, GuyThatDies, Zizaran, P4wnyhof, CrimsonCasts, CyclonDefinitiv, Keyson, Lolcohol, Kripparrian, XTheFarmerX, Maxroll, poe2db, poe2way and community checklists. Zone order follows Angormus.
+
+Path of Exile 2 is a trademark of Grinding Gear Games. This project is not affiliated with or endorsed by Grinding Gear Games.
+
+## License
+
+[MIT](LICENSE), code and route data alike.
