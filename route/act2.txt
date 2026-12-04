@@ -1,0 +1,141 @@
+# Act 2
+
+## G2_1
+- ? raider camp chest: first tier 2 {support}
+- kill {boss:Rathbreaker}: {skill}
+  - go where the spears came from; Pounce onto his peninsula through a scavenger
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Zarka}: {skill}, talk to {npc:Asala}
+  - Ctrl+click the Hooded One to identify everything
+- desert map: {zone:G2_10_1}
+
+## G2_10_1
+- ? {artificer} in one of the two open areas along the wall
+- after each bridge, cross the open area diagonally
+- enter {zone:G2_10_2}
+
+## G2_10_2
+- follow the joined rail tracks, kill {boss:Rudja}
+  - {cp} respawn instead of riding the lift; bring fire res
+- talk to {npc:Risu}, {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Risu}: {skill}
+- [league] ? check the vendors
+- desert map: {zone:G2_2}
+
+## G2_2
+- ? bell chest guarded by spiders: {skill}
+- always take the stairs up, the blank-wall branch is the exit
+  - parchment leads to Balbala: skip her, ascend at 28 with the Deshar Barya
+- enter {zone:G2_3}
+
+## G2_3
+- {cp} respawn at the gate ahead: {npc:Asala} appears beside you
+  - impaled corpses and the impaler lieutenant drop martial weapons
+- kill {boss:Jamanra}
+  - roll out of the lightning slam, then step back into its centre
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Zarka}: {skill}
+- [league] ? check the vendors
+- desert map: {zone:G2_5_1}
+
+## G2_5_1
+- ? fossil memorial: {support}; Abyss: Gnawed Jawbone, keep it for pre-map gear
+- hug the outer wall to {zone:G2_5_2}
+
+## G2_5_2
+- kill hyenas for the {quest:Sun Clan Relic}
+  - only hyenas drop it, don't respawn while you hunt it
+- kill {boss:Iktab and Ekbab}: {quest:Mastodon Tusks}
+  - small green fires light the right path
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Zarka}: tusks for a {support}
+- desert map: {zone:G2_4_1}
+  - after the Bone Pits, Keth is level 23: better gem drops
+
+## G2_4_1
+- kill snakes for the {quest:Kabala Clan Relic}, more snakes = closer
+- kill {boss:Kabala} {cp}: {reward:+2 weapon set points}
+  - against a wall in the first half, by a head-shaped tile with ears
+- ? chest in a building: magic {amulet}
+- enter {zone:G2_4_2}
+  - red brick floor marks the exit
+
+## G2_4_2
+- ? tomb: {spirit} gem; beetle gallery: {jewel}
+- the bridge is left or right, the exit is past the second section
+- enter {zone:G2_4_3}
+
+## G2_4_3
+- ? elemental offering: {ring} and {rune} for your lowest res
+- kill {boss:Azarian}, the Water Goddess: {quest:Essence of Water}
+  - walk to the far edge of her bed, Esc twice, then talk
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Zarka}: essence for a {support}
+- desert map: {zone:G2_6}
+
+## G2_6
+- put both relics on the medallion: {reward:+1 charm slot}, pick charges or duration
+- break the seal at the end of each canyon, take the {wp}
+  - one canyon has an essence of enhancement; Abyss: Gnawed Rib
+- go the way the first titan face looks: {zone:G2_7}
+
+## G2_7
+- kill {boss:Zalmarath}: {quest:Flame Ruby}
+  - stand in his armpit, cold ghosts freeze you fast
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Zarka}: {support} and the {quest:Horn}
+- desert map to {zone:G2_2}, sound the horn there
+- talk to {npc:Asala}, desert map: {zone:G2_8}
+
+## G2_8
+- ? {artificer} on the left or right wall near the start
+- kill the {boss:Watchful Twins} one by one: {quest:Djinn Barya}
+  - green sickly ground marks them, pull them along the outer wall
+- find the {quest:Final Letter} at the foot of a building
+- lanterns and the road lead to {zone:G2_9_1}
+
+## G2_9_1
+- ? urn with four rare chests: {support}
+- Pounce over the floor gaps, the Spires are in line with the start
+- enter {zone:G2_9_2}
+
+## G2_9_2
+- Sisters of Garukhan shrine: {reward:+10% lightning res}
+- kill {boss:Tor Gul}: never stand in the flame breath
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:Shambrin}: letter, {reward:+2 weapon set points}
+- {npc:Zarka} with the Barya, desert map: {zone:G2_13}
+
+## G2_13
+- rooms: keys, then chalice, then hourglass; click every blue chest
+- {reward:ascendancy points 1 and 2}, keep the relics for Act 3
+- {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- [league] ? check the vendors
+- desert map: {zone:G2_12}
+  - be level 28 to 29 for Jamanra
+
+## G2_12
+- kill {boss:Jamanra}
+  - Raise Shield or roll through his big attack
+  - two magic packs at one {cp}: respawn there if you are under 28
+- talk to {npc:Asala}, {tp} to {zone:G2_TOWN}
+
+## G2_TOWN
+- {npc:The Hooded One}, then exit to character select: skips the walk
+- {npc:Asala}: travel to {zone:G3_1}

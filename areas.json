@@ -1,0 +1,347 @@
+{
+	"G1_1": {
+		"name": "The Riverbank",
+		"act": 1,
+		"level": 1
+	},
+	"G1_TOWN": {
+		"name": "Clearfell Encampment",
+		"act": 1
+	},
+	"G1_2": {
+		"name": "Clearfell",
+		"act": 1,
+		"level": 2
+	},
+	"G1_3": {
+		"name": "Mud Burrow",
+		"act": 1,
+		"level": 3
+	},
+	"G1_4": {
+		"name": "The Grelwood",
+		"act": 1,
+		"level": 4
+	},
+	"G1_5": {
+		"name": "The Red Vale",
+		"act": 1,
+		"level": 5
+	},
+	"G1_6": {
+		"name": "The Grim Tangle",
+		"act": 1,
+		"level": 6
+	},
+	"G1_7": {
+		"name": "Cemetery of the Eternals",
+		"act": 1,
+		"level": 7
+	},
+	"G1_9": {
+		"name": "Tomb of the Consort",
+		"act": 1,
+		"level": 8
+	},
+	"G1_8": {
+		"name": "Mausoleum of the Praetor",
+		"act": 1,
+		"level": 8
+	},
+	"G1_11": {
+		"name": "Hunting Grounds",
+		"act": 1,
+		"level": 10
+	},
+	"G1_12": {
+		"name": "Freythorn",
+		"act": 1,
+		"level": 11
+	},
+	"G1_13_1": {
+		"name": "Ogham Farmlands",
+		"act": 1,
+		"level": 12
+	},
+	"G1_13_2": {
+		"name": "Ogham Village",
+		"act": 1,
+		"level": 13
+	},
+	"G1_14": {
+		"name": "The Manor Ramparts",
+		"act": 1,
+		"level": 14
+	},
+	"G1_15": {
+		"name": "Ogham Manor",
+		"act": 1,
+		"level": 15
+	},
+	"G2_1": {
+		"name": "Vastiri Outskirts",
+		"act": 2,
+		"level": 16
+	},
+	"G2_TOWN": {
+		"name": "The Ardura Caravan",
+		"act": 2
+	},
+	"G2_10_1": {
+		"name": "Mawdun Quarry",
+		"act": 2,
+		"level": 17
+	},
+	"G2_10_2": {
+		"name": "Mawdun Mine",
+		"act": 2,
+		"level": 18
+	},
+	"G2_2": {
+		"name": "Traitor's Passage",
+		"act": 2,
+		"level": 19
+	},
+	"G2_3": {
+		"name": "The Halani Gates",
+		"act": 2,
+		"level": 20
+	},
+	"G2_5_1": {
+		"name": "Mastodon Badlands",
+		"act": 2,
+		"level": 21
+	},
+	"G2_5_2": {
+		"name": "The Bone Pits",
+		"act": 2,
+		"level": 22
+	},
+	"G2_4_1": {
+		"name": "Keth",
+		"act": 2,
+		"level": 23
+	},
+	"G2_4_2": {
+		"name": "The Lost City",
+		"act": 2,
+		"level": 22
+	},
+	"G2_4_3": {
+		"name": "Buried Shrines",
+		"act": 2,
+		"level": 23
+	},
+	"G2_6": {
+		"name": "Valley of the Titans",
+		"act": 2,
+		"level": 21
+	},
+	"G2_7": {
+		"name": "The Titan Grotto",
+		"act": 2,
+		"level": 22
+	},
+	"G2_8": {
+		"name": "Deshar",
+		"act": 2,
+		"level": 28
+	},
+	"G2_13": {
+		"name": "Trial of the Sekhemas",
+		"act": 2,
+		"level": 28
+	},
+	"G2_9_1": {
+		"name": "Path of Mourning",
+		"act": 2,
+		"level": 29
+	},
+	"G2_9_2": {
+		"name": "The Spires of Deshar",
+		"act": 2,
+		"level": 30
+	},
+	"G2_12": {
+		"name": "The Dreadnought",
+		"act": 2,
+		"level": 31
+	},
+	"G3_1": {
+		"name": "Sandswept Marsh",
+		"act": 3,
+		"level": 33
+	},
+	"G3_TOWN": {
+		"name": "Ziggurat Encampment",
+		"act": 3
+	},
+	"G3_3": {
+		"name": "Jungle Ruins",
+		"act": 3,
+		"level": 34
+	},
+	"G3_4": {
+		"name": "The Venom Crypts",
+		"act": 3,
+		"level": 35
+	},
+	"G3_2_1": {
+		"name": "Infested Barrens",
+		"act": 3,
+		"level": 35
+	},
+	"G3_5": {
+		"name": "Chimeral Wetlands",
+		"act": 3,
+		"level": 36
+	},
+	"G3_10_AIRLOCK": {
+		"name": "Temple of Chaos",
+		"act": 3,
+		"level": 38
+	},
+	"G3_6_1": {
+		"name": "Jiquani's Machinarium",
+		"act": 3,
+		"level": 37
+	},
+	"G3_6_2": {
+		"name": "Jiquani's Sanctum",
+		"act": 3,
+		"level": 38
+	},
+	"G3_2_2": {
+		"name": "The Matlan Waterways",
+		"act": 3,
+		"level": 39
+	},
+	"G3_7": {
+		"name": "The Azak Bog",
+		"act": 3,
+		"level": 40
+	},
+	"G3_8": {
+		"name": "The Drowned City",
+		"act": 3,
+		"level": 40
+	},
+	"G3_9": {
+		"name": "The Molten Vault",
+		"act": 3,
+		"level": 41
+	},
+	"G3_11": {
+		"name": "Apex of Filth",
+		"act": 3,
+		"level": 41
+	},
+	"G3_12": {
+		"name": "Temple of Kopec",
+		"act": 3,
+		"level": 42
+	},
+	"G3_14": {
+		"name": "Utzaal",
+		"act": 3,
+		"level": 43
+	},
+	"G3_16": {
+		"name": "Aggorat",
+		"act": 3,
+		"level": 44
+	},
+	"G3_17": {
+		"name": "The Black Chambers",
+		"act": 3,
+		"level": 45
+	},
+	"G4_TOWN": {
+		"name": "Kingsmarch",
+		"act": 4
+	},
+	"G4_2_1": {
+		"name": "Kedge Bay",
+		"act": 4,
+		"level": 46
+	},
+	"G4_2_2": {
+		"name": "Journey's End",
+		"act": 4,
+		"level": 47
+	},
+	"G4_5_1": {
+		"name": "Abandoned Prison",
+		"act": 4,
+		"level": 46
+	},
+	"G4_5_2": {
+		"name": "Solitary Confinement",
+		"act": 4,
+		"level": 47
+	},
+	"G4_7": {
+		"name": "Shrike Island",
+		"act": 4,
+		"level": 46
+	},
+	"G4_1_1": {
+		"name": "Isle of Kin",
+		"act": 4,
+		"level": 46
+	},
+	"G4_1_2": {
+		"name": "Volcanic Warrens",
+		"act": 4,
+		"level": 47
+	},
+	"G4_3_1": {
+		"name": "Whakapanu Island",
+		"act": 4,
+		"level": 46
+	},
+	"G4_3_2": {
+		"name": "Singing Caverns",
+		"act": 4,
+		"level": 47
+	},
+	"G4_11_1A": {
+		"name": "Ngakanu",
+		"act": 4
+	},
+	"G4_4_1": {
+		"name": "Eye of Hinekora",
+		"act": 4,
+		"level": 46
+	},
+	"G4_4_2": {
+		"name": "Halls of the Dead",
+		"act": 4,
+		"level": 47
+	},
+	"G4_4_3": {
+		"name": "Trial of the Ancestors",
+		"act": 4,
+		"level": 51
+	},
+	"G4_8B": {
+		"name": "Arastas",
+		"act": 4,
+		"level": 52
+	},
+	"G4_10": {
+		"name": "The Excavation",
+		"act": 4,
+		"level": 52
+	},
+	"G4_11_1B": {
+		"name": "Ngakanu",
+		"act": 4,
+		"level": 53
+	},
+	"G4_11_2": {
+		"name": "Heart of the Tribe",
+		"act": 4,
+		"level": 53
+	}
+}

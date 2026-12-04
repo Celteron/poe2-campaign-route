@@ -1,0 +1,127 @@
+# Act 1
+
+## G1_1
+- ? starter weapon in your bag, {cp} respawn by the {npc:Wounded Man}: a second weapon
+- kill {boss:The Bloated Miller}
+  - fight from a corner, drink a flask for his big slam
+- enter {zone:G1_TOWN}
+
+## G1_TOWN
+- {npc:Renly}: {skill}
+- enter {zone:G1_2}
+
+## G1_2
+- ? camp chest: {skill}
+- ? {boss:The Devourer} in {zone:G1_3}: {skill}, later a {support} from Renly
+- kill {boss:Beira} {cp}: {reward:+10% cold res}
+  - hug the wall: camp, burrow and Beira all lie on the way
+- enter {zone:G1_4}
+
+## G1_4
+- ? {npc:Areagne}'s hut: life and mana {flask}, {support}
+- ? kill {boss:Brambleghast}: {skill}
+- {wp} by the big tree, step into {zone:G1_6} for its {wp}
+  - the sights sit in a diamond around the tree, mushrooms mean the Grim Tangle is close
+- follow the stream upstream to {zone:G1_5}
+
+## G1_5
+- ? click every weapon rack: martial weapon bases
+- activate 3 obelisks, kill {boss:The Rust King}
+  - obelisks hum off-screen; a bump-out near the start means all three are on the centre island
+- {tp} to {zone:G1_TOWN}
+
+## G1_TOWN
+- {npc:Renly}: {quest:Runed Spikes}
+- [league] ? check the vendors
+- {wp} to {zone:G1_4}
+
+## G1_4
+- set the spikes in the tree, break the 3 seals
+- {tp} to {zone:G1_TOWN}
+
+## G1_TOWN
+- {npc:Una}
+- {wp} to {zone:G1_6}
+
+## G1_6
+- ? kill {boss:The Rotten Druid}: {support}
+  - his room has a {cp}, mostly next to the cemetery exit
+- {npc:Una} sings the roots away: {cp} respawn to skip the wait
+- enter {zone:G1_7}
+
+## G1_7
+- take the {wp}, hug the wall to find all three gates
+- enter {zone:G1_9}
+
+## G1_9
+- ? haunted treasure: kill the ghost before you open it
+- ? sarcophagus {ring}: transmute it right away
+- kill {boss:Asinia} {cp}: {quest:Key Piece}
+- enter {zone:G1_7}
+
+## G1_7
+- enter {zone:G1_8}
+  - Ctrl+click for a new instance: area level 9, the boss drops ilvl 11
+
+## G1_8
+- kill {boss:Draven} {cp}: {quest:Key Piece}
+  - corner opposite the entrance, big ribs mark the arena
+- enter {zone:G1_7}
+
+## G1_7
+- open the memorial gate, {cp} respawn: Lachlann spawns at once
+- kill {boss:Lachlann}: {support}
+  - stand between him and the centre, his ghost leaves chilled ground
+- [league] ? take his {ring}: early identify, costs a cutscene
+- enter {zone:G1_11}
+
+## G1_11
+- step into Freythorn and {zone:G1_13_1} for their {wp}
+  - road sign points to the Farmlands, bloody footprints to the Crowbell
+- kill {boss:The Crowbell} {cp}: {reward:+2 weapon set points}
+  - stun him back into the bell to cut the bell phase short
+- {cp} respawn, enter {zone:G1_12}
+
+## G1_12
+- clear the small rituals, then the big one: {boss:The King in the Mists}
+  - finished rituals send trails to the next; keep moving, standing still roots you
+- {reward:+30 spirit}, {spirit} gem: right-click it to switch it on
+- {wp} to {zone:G1_13_1}
+
+## G1_13_1
+- {npc:Una}'s hut: {quest:Una's Lute}
+  - the hut is behind a barricade of broken carts
+- ? walk through the crop circle: rare with a {skill}
+- follow the road to {zone:G1_13_2}
+  - one blockade per layout: go around or Pounce over it
+
+## G1_13_2
+- smithy: {quest:Smithing Tools}, the chest has an {artificer} and a {rune}
+  - follow the cobbled road; save both for the level 16 weapon
+- kill {boss:The Executioner}, pull the lever, talk to {npc:Leitis}
+  - pull the lever while his loot still drops
+- [league] {tp} to {zone:G1_TOWN}
+- [twink] enter {zone:G1_14}
+
+## G1_TOWN [league]
+- {npc:Una}: lute, {reward:+2 weapon set points}
+- {npc:Renly}: tools for the salvage bench, {npc:Leitis}: {skill}
+- ? check the vendors, Una sells greater life {flask}
+- {wp} to {zone:G1_14}
+
+## G1_14
+- ? gallows rope, click it from below: {support}
+- follow the outer wall to {zone:G1_15}
+  - one way from the start is a dead end
+
+## G1_15
+- floor 1, outer ring: kill {boss:Candlemass} {cp}: {reward:+20 life}
+- floor 3: kill {boss:Count Geonor}
+  - roll behind his sword swings, keep him mid-arena; bring cold res
+- {tp} to {zone:G1_TOWN}
+
+## G1_TOWN
+- [twink] {npc:Una}: lute, {reward:+2 weapon set points}
+- [twink] {npc:Renly}: tools for the salvage bench, {npc:Leitis}: {skill}
+- [league] ? check the vendors
+- {npc:The Hooded One}: travel to {zone:G2_1}

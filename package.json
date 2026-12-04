@@ -1,0 +1,21 @@
+{
+	"name": "poe2-campaign-route",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Open, community-maintained Path of Exile 2 campaign route, compiled to JSON for overlays and other tools",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"build": "node src/build.ts",
+		"test": "node --test \"test/*.test.ts\"",
+		"typecheck": "tsc --noEmit",
+		"check": "npm run typecheck && npm test && node src/build.ts --check"
+	},
+	"devDependencies": {
+		"typescript": "5.9.3",
+		"@types/node": "22.20.7"
+	}
+}

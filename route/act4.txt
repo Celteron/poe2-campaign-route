@@ -1,0 +1,122 @@
+# Act 4
+
+## G4_TOWN
+- talk to {npc:Tujen} and {npc:Ange} now, or the gambler and currency exchange never show up
+- {npc:Rog}: boat charter
+  - Act 4 has a −30% res penalty
+- [league] ? rare vendors: Arastas for caster and jewellery, Ngakanu for weapons
+- Ctrl+click {npc:Makoru}, sail to {zone:G4_2_1}
+
+## G4_2_1
+- ? lieutenant: {alchemy}; wrecked ship: rare chest
+- hug the coastline to {zone:G4_2_2}
+
+## G4_2_2
+- take the {wp}, talk to {npc:Tujen}, kill {boss:Captain Hartlin}
+- {tp} to {zone:G4_TOWN}
+
+## G4_TOWN
+- {npc:Dannig}: {quest:Verisium Spikes}
+- {tp} to {zone:G4_2_2}
+
+## G4_2_2
+- free the prisoner, kill {boss:Omniphobia}
+  - the loot boat blows up when your character says so
+- {tp} to {zone:G4_TOWN}
+
+## G4_TOWN
+- {npc:Tujen}: {reward:+2 weapon set points}
+- sail to {zone:G4_5_1}
+
+## G4_5_1
+- kill necromancers on the way: {quest:Chapel Key}
+  - lost on respawn, dropped when you leave
+- chapel statue: {reward:pick 30% life or mana flask recovery}
+  - outer edge to the chapel, then the inner edge to the exit
+- enter {zone:G4_5_2}
+
+## G4_5_2
+- follow the wall where the waves crash, Pounce through the bars
+- kill {boss:The Prisoner}: fire a ballista at 50% and 25% life
+  - free {npc:Matiki} if he is held here
+- Return to ship: sail to {zone:G4_7}
+
+## G4_7
+- counter-clockwise spiral, a {cp} by a cave is a shrine
+- find the boss, {cp} respawn to the shrine, take it, then fight
+  - free {npc:Matiki} if he is held here
+- Return to ship: sail to {zone:G4_1_1}
+
+## G4_1_1
+- ? Sulphite spire: speed and lightning damage, lasts through respawns
+- kill {boss:The Blind Beast}: greater blank {rune} for Dannig
+  - three small cages mark the boss side, the big cage the exit side
+- ? fossil: {jeweller}; beast pen lieutenant: tier 4 {support}
+- enter {zone:G4_1_2}
+
+## G4_1_2
+- follow the lava upstream, kill {boss:Krutog}
+  - free {npc:Matiki} if he is held here
+- ? Magma Twins: the golem you kill last sets the {ring}, fire for a ruby, lightning for a topaz
+- Return to ship: sail to {zone:G4_3_1}
+
+## G4_3_1
+- kill {boss:The Great White} in the north: {quest:Shark Fin}
+  - rare crab: tier 4 {support}, one chance, it never comes back
+- coral leads to {zone:G4_3_2}
+
+## G4_3_2
+- ? Beckoning Clam on the outer wall: {quest:Humming Pearl} for Rog, all-res {amulet}
+- kill {boss:Diamora} in the deepest section, talk to {npc:Matiki}
+  - statues line the way to the arena
+- Return to ship: sail to {zone:G4_11_1A}
+
+## G4_11_1A
+- {npc:Kaimana}: fin, {reward:pick Kaom's or Rakiata's lesson}
+- sail to {zone:G4_4_1}
+
+## G4_4_1
+- {npc:Matiki}, the well, survive three tests
+  - behind the waterfall between tests 2 and 3: a level 12 gem
+- Silent Hall, outer wall after the third test: {reward:+5% max mana}
+- enter {zone:G4_4_2}
+
+## G4_4_2
+- three totem tests: {reward:pick +5 attribute or +5% res, three times}
+  - outer wall to the totems, inner wall to Yama
+- kill {boss:Yama the White}: {quest:Silver Coin}
+- enter {zone:G4_4_3}
+
+## G4_4_3
+- {npc:Navali}: coin for the Tattoo of Hinekora, {reward:+2 weapon set points}
+- sail to {zone:G4_8B}
+
+## G4_8B
+- talk to {npc:The Hooded One} and {npc:Makoru} first
+- kill the whole pack by the church before any respawn, or you are trapped again
+- ? two bells in a line: cliff bell 3 {exalted}, inner bell 3 {regal}
+- kill {boss:Torvian}: bait his rocks into the three buffing casters
+- enter {zone:G4_10}
+
+## G4_10
+- rectangle, square, rectangle: the exit is opposite the entrance
+- kill {boss:Benedictus}
+  - {cp} respawn only before the fight
+- wait for "speak to the Hooded One", then {tp} to {zone:G4_TOWN}
+
+## G4_TOWN
+- [league] ? check the vendors
+- {npc:Rhodri}: sail to {zone:G4_11_1B}
+
+## G4_11_1B
+- ? Abyss: its Abyssal Depths can be re-entered as a gear farm
+- hug the outer wall to {zone:G4_11_2}
+
+## G4_11_2
+- always go uphill, a {cp} in the middle means the wrong way
+- kill {boss:Tavakai}: stand on him, hug the edge for the sun blast
+- talk to {npc:Tavakai}, {tp} to {zone:G4_TOWN}
+
+## G4_TOWN
+- end of Act 4: Act 5 and 6 of 1.0 are not in the route yet
+- help add them: github.com/Celteron/poe2-campaign-route
