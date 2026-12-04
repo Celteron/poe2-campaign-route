@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { buildRoute } from "../src/build.ts";
 import type { Area, Segment } from "../src/compile.ts";
 
-const { route, errors } = buildRoute();
+const { route, errors, files } = buildRoute();
 
 test("the route compiles without mistakes", () => {
 	assert.deepEqual(errors, []);
@@ -31,4 +31,18 @@ test("the last page says where the route ends", () => {
 	const last = route.pages.at(-1);
 	const text = last?.steps.flatMap((step) => step.segments.map((s) => (s.kind === "text" ? s.text : ""))).join("");
 	assert.match(text ?? "", /act 5/i);
+});
+
+test("the browser build compiles the joined source to the same route", async () => {
+	const source = JSON.parse(files["source.json"]) as { text: string; areas: Record<string, Area>; version: string };
+	const browser = (await import(`data:text/javascript,${encodeURIComponent(files["compile.js"])}`)) as typeof import("../src/compile.ts");
+	const result = browser.compileRoute([{ file: "route.txt", text: source.text }], source.areas, source.version);
+	assert.deepEqual(result.errors, []);
+	assert.deepEqual(result.route, route);
+	assert.deepEqual(JSON.parse(files["route.json"]), route);
+});
+
+test("the browser build of the progress module runs without type syntax", async () => {
+	const progress = (await import(`data:text/javascript,${encodeURIComponent(files["progress.js"])}`)) as typeof import("../src/progress.ts");
+	assert.equal(progress.stepKeys(route).length, route.pages.length);
 });

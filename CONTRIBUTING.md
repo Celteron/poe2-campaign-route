@@ -29,4 +29,4 @@ npm ci
 npm run check
 ```
 
-Only commit the text files, `route.json` is built when the change is merged. Please also read the [AI policy](AI_POLICY.md).
+You can also try a change on the website first: Edit route checks the text while you type. Only commit the text files, `route.json` is built when the change is merged. Please also read the [AI policy](AI_POLICY.md).

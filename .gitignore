@@ -1,2 +1,5 @@
 node_modules/
 docs/route.json
+docs/source.json
+docs/compile.js
+docs/progress.js

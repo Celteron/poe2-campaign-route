@@ -2,7 +2,7 @@
 
 An open, community-maintained route through the Path of Exile 2 campaign. One card per zone: what to do, where to go next, the permanent rewards and the tricks that save time.
 
-**Read it online:** https://celteron.github.io/poe2-campaign-route/
+**Read it online:** https://celteron.github.io/poe2-campaign-route/ — tick off steps as you play, switch between league start and later runs, or edit the route for yourself (saved in your browser).
 
 **Use it in a tool:** https://celteron.github.io/poe2-campaign-route/route.json, built from `main` on every change.
 
@@ -32,7 +32,7 @@ The route lives in plain text, one file per act in [`route/`](route/). A build s
 - `{zone:CODE}` links a zone. **The last zone link in the steps of a card is where the route goes next**: entering that zone moves the overlay to the next card. Links in hints never count, links in optional steps do.
 - A side trip may link other zones before the exit step, but never the target zone itself: the overlay would skip ahead the moment you step in. The build reports that.
 - `{boss:Name}`, `{npc:Name}`, `{quest:Item}`, `{reward:what you get}` mark bosses, NPCs, quest items and permanent rewards.
-- `{wp}` `{cp}` `{tp}` are waypoint, checkpoint and portal, `{town}` `{npc}` `{reward}` work on their own too. Item icons: `{skill}` `{support}` `{spirit}` `{rune}` `{ring}` `{amulet}` `{flask}` `{charm}` `{jewel}` `{exalted}` `{regal}` `{alchemy}` `{artificer}` `{jeweller}` `{gemcutter}`.
+- `{wp}` `{cp}` `{tp}` `{town}` are waypoint, checkpoint, portal and town. Item icons: `{skill}` `{support}` `{spirit}` `{rune}` `{ring}` `{amulet}` `{flask}` `{charm}` `{jewel}` `{exalted}` `{regal}` `{alchemy}` `{artificer}` `{jeweller}` `{gemcutter}`.
 - Lines starting with `//` are comments.
 
 The build stops on mistakes and names the file and line. It also checks that every card leads into the next one for both run types, so an overlay following the route can never get stuck.
@@ -44,8 +44,10 @@ Needs Node.js 22.18 or newer.
 ```
 npm ci
 npm run check   # types and tests, including the whole route
-npm run build   # writes docs/route.json (not committed, the pages workflow builds it)
+npm run build   # writes route.json, source.json and the editor scripts to docs/
 ```
+
+The built files are not committed, the pages workflow builds them on every merge. To try the site locally, run `npm run build` and serve `docs/` with any static server, for example `python3 -m http.server -d docs`.
 
 ## JSON format
 
