@@ -51,7 +51,7 @@
 - ? Sulphite spire: speed and lightning damage, lasts through respawns
 - kill {boss:The Blind Beast}: greater blank {rune} for Dannig
   - three small cages mark the boss side, the big cage the exit side
-- ? fossil: {jeweller}; beast pen lieutenant: tier 4 {support}
+- ? fossil: {jeweller}; beast pen lieutenant: {support:4}
 - enter {zone:G4_1_2}
 
 ## G4_1_2
@@ -62,7 +62,7 @@
 
 ## G4_3_1
 - kill {boss:The Great White} in the north: {quest:Shark Fin}
-  - rare crab: tier 4 {support}, one chance, it never comes back
+  - rare crab: {support:4}, one chance, it never comes back
 - coral leads to {zone:G4_3_2}
 
 ## G4_3_2

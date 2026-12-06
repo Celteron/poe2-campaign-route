@@ -7,18 +7,18 @@
 - enter {zone:G1_TOWN}
 
 ## G1_TOWN
-- {npc:Renly}: {skill}
+- {npc:Renly}: {skill:1}
 - enter {zone:G1_2}
 
 ## G1_2
-- ? camp chest: {skill}
-- ? {boss:The Devourer} in {zone:G1_3}: {skill}, later a {support} from Renly
+- ? camp chest: {skill:1}
+- ? {boss:The Devourer} in {zone:G1_3}: {skill}, later a {support:1} from Renly
 - kill {boss:Beira} {cp}: {reward:+10% cold res}
   - hug the wall: camp, burrow and Beira all lie on the way
 - enter {zone:G1_4}
 
 ## G1_4
-- ? {npc:Areagne}'s hut: life and mana {flask}, {support}
+- ? {npc:Areagne}'s hut: life and mana {flask}, {support:1}
 - ? kill {boss:Brambleghast}: {skill}
 - {wp} by the big tree, step into {zone:G1_6} for its {wp}
   - the sights sit in a diamond around the tree, mushrooms mean the Grim Tangle is close
@@ -85,7 +85,7 @@
 ## G1_12
 - clear the small rituals, then the big one: {boss:The King in the Mists}
   - finished rituals send trails to the next; keep moving, standing still roots you
-- {reward:+30 spirit}, {spirit} gem: right-click it to switch it on
+- {reward:+30 spirit}, {spirit:4} gem: right-click it to switch it on
 - {wp} to {zone:G1_13_1}
 
 ## G1_13_1
@@ -105,7 +105,7 @@
 
 ## G1_TOWN [league]
 - {npc:Una}: lute, {reward:+2 weapon set points}
-- {npc:Renly}: tools for the salvage bench, {npc:Leitis}: {skill}
+- {npc:Renly}: tools for the salvage bench, {npc:Leitis}: {skill:5}
 - ? check the vendors, Una sells greater life {flask}
 - {wp} to {zone:G1_14}
 
@@ -122,6 +122,6 @@
 
 ## G1_TOWN
 - [twink] {npc:Una}: lute, {reward:+2 weapon set points}
-- [twink] {npc:Renly}: tools for the salvage bench, {npc:Leitis}: {skill}
+- [twink] {npc:Renly}: tools for the salvage bench, {npc:Leitis}: {skill:5}
 - [league] ? check the vendors
 - {npc:The Hooded One}: travel to {zone:G2_1}
