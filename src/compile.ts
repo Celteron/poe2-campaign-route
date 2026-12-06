@@ -19,6 +19,7 @@ export interface Page {
 	zone: string;
 	variant: Variant;
 	steps: Step[];
+	newGemLevel?: number;
 }
 
 export interface Area {
@@ -84,6 +85,12 @@ const RUN_NAMES: Record<Exclude<Variant, "all">, string> = {
 	twinkrun: "on later runs",
 };
 
+const CHARACTER_LEVEL_FOR_GEM_LEVEL = [1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64, 66, 72, 78, 84, 90];
+
+export function gemDropLevel(areaLevel: number): number {
+	return Math.max(1, CHARACTER_LEVEL_FOR_GEM_LEVEL.filter((requirement) => requirement < areaLevel).length);
+}
+
 export function recommendedLevel(areaLevel: number): RecommendedLevel {
 	let min = Math.max(1, areaLevel - 3);
 	while (min > 1 && min - 1 + 3 + Math.floor((min - 1) / 16) >= areaLevel) min--;
@@ -139,6 +146,8 @@ export function compileRoute(
 			errors.push(`areas.json: ${code} level must be a whole number`);
 	}
 	const areaKnown = (code: string) => has(areas, code);
+	let lastRecommendedMax: number | undefined;
+	let gemLevel = 1;
 
 	for (const { file, text } of files) {
 		const fail = (line: number, message: string) => errors.push(`${file}:${line}: ${message}`);
@@ -200,9 +209,14 @@ export function compileRoute(
 					case "spirit": {
 						const max = name === "support" ? 5 : 20;
 						const level = /^[1-9]\d?$/.test(trimmed) ? Number(trimmed) : 0;
-						if (level >= 1 && level <= max)
-							segments.push({ kind: "icon", icon: name }, { kind: "text", text: ` level ${level}` });
-						else fail(line, `${token} needs a gem level from 1 to ${max}`);
+						if (level < 1 || level > max) {
+							fail(line, `${token} needs a gem level from 1 to ${max}`);
+							break;
+						}
+						segments.push({ kind: "icon", icon: name }, { kind: "text", text: ` level ${level}` });
+						const requirement = CHARACTER_LEVEL_FOR_GEM_LEVEL[level - 1];
+						if (name !== "support" && lastRecommendedMax !== undefined && requirement > lastRecommendedMax)
+							segments.push({ kind: "text", text: ` (usable at ${requirement})` });
 						break;
 					}
 					default:
@@ -232,6 +246,11 @@ export function compileRoute(
 				const [, zone, tag] = pageMatch;
 				if (!areaKnown(zone)) fail(line, `unknown zone code ${zone}`);
 				page = { act: Math.max(acts.length - 1, 0), zone, variant: readVariant(tag, line), steps: [], file, line };
+				const areaLevel = areaKnown(zone) ? areas[zone].level : undefined;
+				if (areaLevel !== undefined) {
+					lastRecommendedMax = recommendedLevel(areaLevel).max;
+					if (gemDropLevel(areaLevel) > gemLevel) page.newGemLevel = gemLevel = gemDropLevel(areaLevel);
+				}
 				pages.push(page);
 				return;
 			}
@@ -291,10 +310,11 @@ export function compileRoute(
 			schemaVersion: 1,
 			source: { name: "poe2-campaign-route", version, license: "MIT" },
 			acts,
-			pages: pages.map(({ act, zone, variant, steps }) => ({
+			pages: pages.map(({ act, zone, variant, steps, newGemLevel }) => ({
 				act,
 				zone,
 				variant,
+				...(newGemLevel === undefined ? {} : { newGemLevel }),
 				steps: steps.map(({ segments, hints, optional, variant: stepVariant }) => ({
 					segments,
 					hints,

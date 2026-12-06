@@ -110,6 +110,66 @@ test("gem rewards can say their level", () => {
 	assert.deepEqual(second.segments.at(-1), { kind: "icon", icon: "skill" });
 });
 
+test("a card says when a new skill gem level starts to drop", () => {
+	const { route, errors } = compile(
+		`# Act 1
+## G1_1
+- enter {zone:G1_2}
+## G1_2
+- enter {zone:G1_3}
+## G1_3
+- enter {zone:G1_4}
+## G1_4
+- enter {zone:G2_1}
+`,
+		`# Act 2
+## G2_1
+- explore
+`,
+	);
+	assert.deepEqual(errors, []);
+	assert.deepEqual(
+		route.pages.map((page) => [page.zone, page.newGemLevel]),
+		[
+			["G1_1", undefined],
+			["G1_2", undefined],
+			["G1_3", undefined],
+			["G1_4", 2],
+			["G2_1", 5],
+		],
+	);
+});
+
+test("a gem reward ahead of the card says from which character level it is usable", () => {
+	const { route, errors } = compile(`# Act 1
+## G1_1
+- enter {zone:G1_2}
+## G1_2
+- {skill:2} and {support:3}, {skill:1}
+- {wp} to {zone:G1_TOWN}
+## G1_TOWN
+- {spirit:4}, enter {zone:G1_3}
+`);
+	assert.deepEqual(errors, []);
+	const [, clearfell, town] = route.pages;
+	assert.deepEqual(clearfell.steps[0].segments, [
+		{ kind: "icon", icon: "skill" },
+		{ kind: "text", text: " level 2" },
+		{ kind: "text", text: " (usable at 3)" },
+		{ kind: "text", text: " and " },
+		{ kind: "icon", icon: "support" },
+		{ kind: "text", text: " level 3" },
+		{ kind: "text", text: ", " },
+		{ kind: "icon", icon: "skill" },
+		{ kind: "text", text: " level 1" },
+	]);
+	assert.deepEqual(town.steps[0].segments.slice(0, 3), [
+		{ kind: "icon", icon: "spirit" },
+		{ kind: "text", text: " level 4" },
+		{ kind: "text", text: " (usable at 10)" },
+	]);
+});
+
 test("skill and spirit gems go up to level 20, support gems up to 5, other icons take no value", () => {
 	const { errors } = compile(`# Act 1
 ## G1_1
