@@ -32,7 +32,7 @@ The route lives in plain text, one file per act in [`route/`](route/). A build s
 - `{zone:CODE}` links a zone. **The last zone link in the steps of a card is where the route goes next**: entering that zone moves the overlay to the next card. Links in hints never count, links in optional steps do.
 - A side trip may link other zones before the exit step, but never the target zone itself: the overlay would skip ahead the moment you step in. The build reports that.
 - `{boss:Name}`, `{npc:Name}`, `{quest:Item}`, `{reward:what you get}` mark bosses, NPCs, quest items and permanent rewards.
-- `{wp}` `{cp}` `{tp}` `{town}` are waypoint, checkpoint, portal and town. Item icons: `{skill}` `{support}` `{spirit}` `{rune}` `{ring}` `{amulet}` `{flask}` `{charm}` `{jewel}` `{exalted}` `{regal}` `{alchemy}` `{artificer}` `{jeweller}` `{gemcutter}`.
+- `{wp}` `{cp}` `{tp}` `{town}` are waypoint, checkpoint, portal and town. Item icons: `{skill}` `{support}` `{spirit}` `{rune}` `{ring}` `{amulet}` `{flask}` `{charm}` `{jewel}` `{exalted}` `{regal}` `{alchemy}` `{artificer}` `{jeweller}` `{gemcutter}`. Gems can say their level: `{skill:5}` becomes "Skill gem level 5".
 - Lines starting with `//` are comments.
 
 The build stops on mistakes and names the file and line. It also checks that every card leads into the next one for both run types, so an overlay following the route can never get stuck.

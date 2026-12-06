@@ -89,6 +89,45 @@ test("short icon names, quest items, rewards and a page only for one run type", 
 	]);
 });
 
+test("gem rewards can say their level", () => {
+	const { route, errors } = compile(`# Act 1
+## G1_TOWN
+- {npc:Renly}: {skill:5}, {support:2} and {spirit:4}
+- chest: {skill}
+`);
+	assert.deepEqual(errors, []);
+	const [first, second] = route.pages[0].steps;
+	assert.deepEqual(first.segments.slice(3), [
+		{ kind: "icon", icon: "skill" },
+		{ kind: "text", text: " level 5" },
+		{ kind: "text", text: ", " },
+		{ kind: "icon", icon: "support" },
+		{ kind: "text", text: " level 2" },
+		{ kind: "text", text: " and " },
+		{ kind: "icon", icon: "spirit" },
+		{ kind: "text", text: " level 4" },
+	]);
+	assert.deepEqual(second.segments.at(-1), { kind: "icon", icon: "skill" });
+});
+
+test("a gem level is a whole number from 1 to 20, other icons take no value", () => {
+	const { errors } = compile(`# Act 1
+## G1_1
+- {skill:0}
+- {support:21}
+- {spirit:two}
+- {skill:2.5}
+- {rune:3}
+`);
+	assert.deepEqual(errors, [
+		"act1.txt:3: {skill:0} needs a gem level from 1 to 20",
+		"act1.txt:4: {support:21} needs a gem level from 1 to 20",
+		"act1.txt:5: {spirit:two} needs a gem level from 1 to 20",
+		"act1.txt:6: {skill:2.5} needs a gem level from 1 to 20",
+		"act1.txt:7: unknown marker {rune:3}",
+	]);
+});
+
 test("areas carry the name, area level and a recommended character level", () => {
 	const { route } = compile("# Act 1\n## G1_2\n- go\n");
 	assert.deepEqual(route.areas.G1_2, {

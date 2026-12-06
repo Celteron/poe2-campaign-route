@@ -185,7 +185,7 @@ footer{max-width:860px;margin:0 auto;padding:0 max(3vw,10px) 32px}
 <li><code># Act 1</code> starts an act, <code>## G1_2</code> a zone card (codes as in <a href="https://github.com/Celteron/poe2-campaign-route/blob/main/areas.json">areas.json</a>). <code>## G1_2 [league]</code> is a card for league starts only, <code>[twink]</code> for later runs.</li>
 <li><code>- </code> is a step, <code>- ? </code> an optional step, <code>- [league] </code> or <code>- [twink] </code> a step for one run type. <code>  - </code> (indented) is a hint.</li>
 <li><code>{zone:G1_4}</code> links a zone. The last zone link of a card is where the route goes next.</li>
-<li><code>{boss:Name}</code> <code>{npc:Name}</code> <code>{quest:Item}</code> <code>{reward:what you get}</code>; icons: <code>{wp}</code> <code>{cp}</code> <code>{tp}</code> <code>{town}</code> <code>{skill}</code> <code>{support}</code> <code>{spirit}</code> <code>{rune}</code> <code>{ring}</code> <code>{amulet}</code> <code>{flask}</code> <code>{charm}</code> <code>{jewel}</code> <code>{exalted}</code> <code>{regal}</code> <code>{alchemy}</code> <code>{artificer}</code> <code>{jeweller}</code> <code>{gemcutter}</code>. <code>//</code> starts a comment line.</li>
+<li><code>{boss:Name}</code> <code>{npc:Name}</code> <code>{quest:Item}</code> <code>{reward:what you get}</code>; icons: <code>{wp}</code> <code>{cp}</code> <code>{tp}</code> <code>{town}</code> <code>{skill}</code> <code>{support}</code> <code>{spirit}</code>, with a gem level <code>{skill:5}</code>, <code>{rune}</code> <code>{ring}</code> <code>{amulet}</code> <code>{flask}</code> <code>{charm}</code> <code>{jewel}</code> <code>{exalted}</code> <code>{regal}</code> <code>{alchemy}</code> <code>{artificer}</code> <code>{jeweller}</code> <code>{gemcutter}</code>. <code>//</code> starts a comment line.</li>
 </ul></details>
 <div class="ed-actions">
 <button type="button" id="e-save" disabled>Save and use</button>
@@ -538,11 +538,12 @@ function inline(target, raw) {
 		target.append(raw.slice(last, m.index));
 		last = m.index + m[0].length;
 		const [, name, value] = m;
-		const known = value === undefined ? (Object.hasOwn(ICONS, name) && name !== "npc" && name !== "reward") || ["wp", "cp", "tp"].includes(name) : ["zone", "boss", "quest", "npc", "reward"].includes(name);
-		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim()));
+		const gem = ["skill", "support", "spirit"].includes(name) && value !== undefined;
+		const known = value === undefined ? (Object.hasOwn(ICONS, name) && name !== "npc" && name !== "reward") || ["wp", "cp", "tp"].includes(name) : gem || ["zone", "boss", "quest", "npc", "reward"].includes(name);
+		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim())) || (gem && !/^\s*([1-9]|1\d|20)\s*$/.test(value));
 		const wrap = el("span", bad ? "t-bad" : "");
 		wrap.append(el("span", "t-mk", value === undefined ? "{" : `{${name}:`));
-		wrap.append(el("span", value === undefined ? "t-icon" : `t-${name}`, value === undefined ? name : value));
+		wrap.append(el("span", value === undefined || gem ? "t-icon" : `t-${name}`, value === undefined ? name : value));
 		wrap.append(el("span", "t-mk", "}"));
 		target.append(wrap);
 	}

@@ -195,6 +195,14 @@ export function compileRoute(
 					case "reward":
 						segments.push({ kind: "icon", icon: name }, { kind: "text", text: trimmed });
 						break;
+					case "skill":
+					case "support":
+					case "spirit": {
+						if (/^([1-9]|1\d|20)$/.test(trimmed))
+							segments.push({ kind: "icon", icon: name }, { kind: "text", text: ` level ${trimmed}` });
+						else fail(line, `${token} needs a gem level from 1 to 20`);
+						break;
+					}
 					default:
 						fail(line, `unknown marker ${token}`);
 				}
