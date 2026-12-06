@@ -540,7 +540,7 @@ function inline(target, raw) {
 		const [, name, value] = m;
 		const gem = ["skill", "support", "spirit"].includes(name) && value !== undefined;
 		const known = value === undefined ? (Object.hasOwn(ICONS, name) && name !== "npc" && name !== "reward") || ["wp", "cp", "tp"].includes(name) : gem || ["zone", "boss", "quest", "npc", "reward"].includes(name);
-		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim())) || (gem && !/^\s*([1-9]|1\d|20)\s*$/.test(value));
+		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim())) || (gem && !(/^\s*[1-9]\d?\s*$/.test(value) && Number(value) <= (name === "support" ? 5 : 20)));
 		const wrap = el("span", bad ? "t-bad" : "");
 		wrap.append(el("span", "t-mk", value === undefined ? "{" : `{${name}:`));
 		wrap.append(el("span", value === undefined || gem ? "t-icon" : `t-${name}`, value === undefined ? name : value));

@@ -198,9 +198,11 @@ export function compileRoute(
 					case "skill":
 					case "support":
 					case "spirit": {
-						if (/^([1-9]|1\d|20)$/.test(trimmed))
-							segments.push({ kind: "icon", icon: name }, { kind: "text", text: ` level ${trimmed}` });
-						else fail(line, `${token} needs a gem level from 1 to 20`);
+						const max = name === "support" ? 5 : 20;
+						const level = /^[1-9]\d?$/.test(trimmed) ? Number(trimmed) : 0;
+						if (level >= 1 && level <= max)
+							segments.push({ kind: "icon", icon: name }, { kind: "text", text: ` level ${level}` });
+						else fail(line, `${token} needs a gem level from 1 to ${max}`);
 						break;
 					}
 					default:

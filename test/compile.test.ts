@@ -110,21 +110,24 @@ test("gem rewards can say their level", () => {
 	assert.deepEqual(second.segments.at(-1), { kind: "icon", icon: "skill" });
 });
 
-test("a gem level is a whole number from 1 to 20, other icons take no value", () => {
+test("skill and spirit gems go up to level 20, support gems up to 5, other icons take no value", () => {
 	const { errors } = compile(`# Act 1
 ## G1_1
 - {skill:0}
-- {support:21}
+- {support:6}
 - {spirit:two}
 - {skill:2.5}
 - {rune:3}
+- {skill:20} {spirit:20} {support:5}
+- {skill:21}
 `);
 	assert.deepEqual(errors, [
 		"act1.txt:3: {skill:0} needs a gem level from 1 to 20",
-		"act1.txt:4: {support:21} needs a gem level from 1 to 20",
+		"act1.txt:4: {support:6} needs a gem level from 1 to 5",
 		"act1.txt:5: {spirit:two} needs a gem level from 1 to 20",
 		"act1.txt:6: {skill:2.5} needs a gem level from 1 to 20",
 		"act1.txt:7: unknown marker {rune:3}",
+		"act1.txt:9: {skill:21} needs a gem level from 1 to 20",
 	]);
 });
 
