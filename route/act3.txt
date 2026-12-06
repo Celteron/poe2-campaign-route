@@ -1,7 +1,7 @@
 # Act 3
 
 ## G3_1
-- ? kill {boss:Rootdredge}: {skill}
+- ? kill {boss:Rootdredge}: {skill:9}
 - ? Azak campfire basket, two rares guard it: {jeweller}
 - go through the middle, the exit is on the edge, mostly over a bridge
 - enter {zone:G3_TOWN}
@@ -67,7 +67,7 @@
 
 ## G3_7
 - ? light the braziers: fire res and rarity for the zone
-- kill {boss:Ignagduk}: {reward:+30 spirit}, {spirit} gem
+- kill {boss:Ignagduk}: {reward:+30 spirit}, {spirit:10} gem
   - up and left, up and right when mirrored; the arena is at the top
   - behind on level? clear the brazier packs, {cp} respawn, repeat
 - {tp} to {zone:G3_TOWN}

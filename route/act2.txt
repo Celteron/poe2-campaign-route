@@ -1,13 +1,13 @@
 # Act 2
 
 ## G2_1
-- ? raider camp chest: first tier 2 {support}
+- ? raider camp chest: first {support:2}
 - kill {boss:Rathbreaker}: {skill}
   - go where the spears came from; Pounce onto his peninsula through a scavenger
 - {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN
-- {npc:Zarka}: {skill}, talk to {npc:Asala}
+- {npc:Zarka}: {skill:5}, talk to {npc:Asala}
   - Ctrl+click the Hooded One to identify everything
 - desert map: {zone:G2_10_1}
 
@@ -40,7 +40,7 @@
 - {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN
-- {npc:Zarka}: {skill}
+- {npc:Zarka}: {skill:7}
 - [league] ? check the vendors
 - desert map: {zone:G2_5_1}
 
@@ -56,7 +56,7 @@
 - {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN
-- {npc:Zarka}: tusks for a {support}
+- {npc:Zarka}: tusks for a {support:1}
 - desert map: {zone:G2_4_1}
   - after the Bone Pits, Keth is level 23: better gem drops
 
@@ -80,7 +80,7 @@
 - {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN
-- {npc:Zarka}: essence for a {support}
+- {npc:Zarka}: essence for a {support:1}
 - desert map: {zone:G2_6}
 
 ## G2_6
@@ -95,7 +95,7 @@
 - {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN
-- {npc:Zarka}: {support} and the {quest:Horn}
+- {npc:Zarka}: {support:1} and the {quest:Horn}
 - desert map to {zone:G2_2}, sound the horn there
 - talk to {npc:Asala}, desert map: {zone:G2_8}
 

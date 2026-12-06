@@ -68,6 +68,8 @@ main[hidden]{display:none}
 .zone-head{position:relative;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;margin:0 0 2px;padding-top:12px;font:600 18px/1.3 var(--serif)}
 .zone-head::before{content:"";position:absolute;left:-30px;top:17px;width:10px;height:10px;transform:rotate(45deg);background:var(--bg);border:2px solid var(--accent)}
 .zone-head .lv{font:13px system-ui,sans-serif;color:var(--muted)}
+.gem-new,.usable{display:inline-block;padding:0 7px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:999px;color:var(--gold);font:600 12.5px/1.6 system-ui,sans-serif;white-space:nowrap}
+.usable{margin-left:4px;vertical-align:1px}
 .steps{list-style:none;margin:0;padding:0}
 .step+.step{border-top:1px dotted var(--rule)}
 .step label{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:10px 8px 2px 4px;min-height:48px;cursor:pointer}
@@ -166,6 +168,7 @@ footer{max-width:860px;margin:0 auto;padding:0 max(3vw,10px) 32px}
 </header>
 
 <main id="view-route">
+<div class="notice"><p>Gem levels are under construction and not all checked in game yet. Found a wrong one? Fix it in a pull request or tell us in the <a href="https://github.com/Celteron/poe2-campaign-route/issues?q=is%3Aissue+is%3Aopen+gem">gem level issue</a> on GitHub.</p></div>
 <div id="route-notice"></div>
 <div class="bar">
 <div class="seg" role="group" aria-label="Run type"><button type="button" id="league" aria-pressed="true">League start</button><button type="button" id="twink" aria-pressed="false">Later runs</button></div>
@@ -185,7 +188,7 @@ footer{max-width:860px;margin:0 auto;padding:0 max(3vw,10px) 32px}
 <li><code># Act 1</code> starts an act, <code>## G1_2</code> a zone card (codes as in <a href="https://github.com/Celteron/poe2-campaign-route/blob/main/areas.json">areas.json</a>). <code>## G1_2 [league]</code> is a card for league starts only, <code>[twink]</code> for later runs.</li>
 <li><code>- </code> is a step, <code>- ? </code> an optional step, <code>- [league] </code> or <code>- [twink] </code> a step for one run type. <code>  - </code> (indented) is a hint.</li>
 <li><code>{zone:G1_4}</code> links a zone. The last zone link of a card is where the route goes next.</li>
-<li><code>{boss:Name}</code> <code>{npc:Name}</code> <code>{quest:Item}</code> <code>{reward:what you get}</code>; icons: <code>{wp}</code> <code>{cp}</code> <code>{tp}</code> <code>{town}</code> <code>{skill}</code> <code>{support}</code> <code>{spirit}</code> <code>{rune}</code> <code>{ring}</code> <code>{amulet}</code> <code>{flask}</code> <code>{charm}</code> <code>{jewel}</code> <code>{exalted}</code> <code>{regal}</code> <code>{alchemy}</code> <code>{artificer}</code> <code>{jeweller}</code> <code>{gemcutter}</code>. <code>//</code> starts a comment line.</li>
+<li><code>{boss:Name}</code> <code>{npc:Name}</code> <code>{quest:Item}</code> <code>{reward:what you get}</code>; icons: <code>{wp}</code> <code>{cp}</code> <code>{tp}</code> <code>{town}</code> <code>{skill}</code> <code>{support}</code> <code>{spirit}</code>, with a gem level <code>{skill:5}</code>, <code>{rune}</code> <code>{ring}</code> <code>{amulet}</code> <code>{flask}</code> <code>{charm}</code> <code>{jewel}</code> <code>{exalted}</code> <code>{regal}</code> <code>{alchemy}</code> <code>{artificer}</code> <code>{jeweller}</code> <code>{gemcutter}</code>. <code>//</code> starts a comment line.</li>
 </ul></details>
 <div class="ed-actions">
 <button type="button" id="e-save" disabled>Save and use</button>
@@ -303,7 +306,9 @@ function segments(list) {
 	const f = document.createDocumentFragment();
 	list.forEach((s, i) => {
 		const before = list[i - 1];
-		if (s.kind === "text") {
+		const usable = s.kind === "text" && /^ \(usable at (\d+)\)$/.exec(s.text);
+		if (usable) f.append(el("span", "usable", `usable at ${usable[1]}`));
+		else if (s.kind === "text") {
 			const cls = before?.kind === "icon" ? (before.icon === "reward" ? "reward-text" : before.icon === "npc" ? "npc-text" : "") : "";
 			f.append(cls ? el("span", cls, s.text) : document.createTextNode(s.text));
 		} else if (s.kind === "zone") f.append(el("span", "zone", s.name));
@@ -381,6 +386,7 @@ function renderRoute() {
 			const area = route.areas[page.zone] ?? { name: page.zone };
 			const zoneHead = el("h3", "zone-head", area.name);
 			if (area.areaLevel) zoneHead.append(el("span", "lv", `area ${area.areaLevel} · full XP ${area.recommendedLevel?.label ?? ""}`));
+			if (page.newGemLevel) zoneHead.append(el("span", "gem-new", `level ${page.newGemLevel} gems drop from here`));
 			const ul = el("ul", "steps");
 			for (const { step, index } of steps) {
 				const key = keys[pageIndex][index];
@@ -538,11 +544,12 @@ function inline(target, raw) {
 		target.append(raw.slice(last, m.index));
 		last = m.index + m[0].length;
 		const [, name, value] = m;
-		const known = value === undefined ? (Object.hasOwn(ICONS, name) && name !== "npc" && name !== "reward") || ["wp", "cp", "tp"].includes(name) : ["zone", "boss", "quest", "npc", "reward"].includes(name);
-		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim()));
+		const gem = ["skill", "support", "spirit"].includes(name) && value !== undefined;
+		const known = value === undefined ? (Object.hasOwn(ICONS, name) && name !== "npc" && name !== "reward") || ["wp", "cp", "tp"].includes(name) : gem || ["zone", "boss", "quest", "npc", "reward"].includes(name);
+		const bad = !known || (name === "zone" && !Object.hasOwn(source.areas, (value ?? "").trim())) || (gem && !(/^\s*[1-9]\d?\s*$/.test(value) && Number(value) <= (name === "support" ? 5 : 20)));
 		const wrap = el("span", bad ? "t-bad" : "");
 		wrap.append(el("span", "t-mk", value === undefined ? "{" : `{${name}:`));
-		wrap.append(el("span", value === undefined ? "t-icon" : `t-${name}`, value === undefined ? name : value));
+		wrap.append(el("span", value === undefined || gem ? "t-icon" : `t-${name}`, value === undefined ? name : value));
 		wrap.append(el("span", "t-mk", "}"));
 		target.append(wrap);
 	}
