@@ -47,6 +47,7 @@
 ## G2_5_1
 - ? fossil memorial: {support}; Abyss: Gnawed Jawbone, keep it for pre-map gear
 - hug the outer wall to {zone:G2_5_2}
+  - start on the wall by the first {cp}; at the next {cp} cross to the side opposite the one you came in on
 
 ## G2_5_2
 - kill hyenas for the {quest:Sun Clan Relic}
@@ -77,6 +78,7 @@
 - ? elemental offering: {ring} and {rune} for your lowest res
 - kill {boss:Azarian}, the Water Goddess: {quest:Essence of Water}
   - walk to the far edge of her bed, Esc twice, then talk
+  - the two bridges with magic packs run parallel: find one and you know where the other is
 - {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN

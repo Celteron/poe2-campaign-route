@@ -115,6 +115,7 @@
 ## G4_11_2
 - always go uphill, a {cp} in the middle means the wrong way
 - kill {boss:Tavakai}: stand on him, hug the edge for the sun blast
+  - his later phases have no spawn damage reduction: hit him right away
 - talk to {npc:Tavakai}, {tp} to {zone:G4_TOWN}
 
 ## G4_TOWN

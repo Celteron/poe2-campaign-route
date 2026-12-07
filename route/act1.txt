@@ -85,6 +85,7 @@
 ## G1_12
 - clear the small rituals, then the big one: {boss:The King in the Mists}
   - finished rituals send trails to the next; keep moving, standing still roots you
+  - {cp} respawn before the big ritual: it starts with only a handful of monsters
 - {reward:+30 spirit}, {spirit:4} gem: right-click it to switch it on
 - {wp} to {zone:G1_13_1}
 
