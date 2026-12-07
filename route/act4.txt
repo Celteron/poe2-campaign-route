@@ -1,6 +1,7 @@
 # Act 4
 
 ## G4_TOWN
+- ? level target: 39 on arrival in Act 4
 - talk to {npc:Tujen} and {npc:Ange} now, or the gambler and currency exchange never show up
 - {npc:Rog}: boat charter
   - Act 4 has a −30% res penalty
@@ -49,6 +50,8 @@
 
 ## G4_1_1
 - ? Sulphite spire: speed and lightning damage, lasts through respawns
+- ? level catch-up: with the spire buff, clear the zone for about a level
+  - the cages hold magic packs
 - kill {boss:The Blind Beast}: greater blank {rune} for Dannig
   - three small cages mark the boss side, the big cage the exit side
 - ? fossil: {jeweller}; beast pen lieutenant: {support:4}
@@ -113,6 +116,7 @@
 - hug the outer wall to {zone:G4_11_2}
 
 ## G4_11_2
+- ? level target: 47 to 48 for Tavakai
 - always go uphill, a {cp} in the middle means the wrong way
 - kill {boss:Tavakai}: stand on him, hug the edge for the sun blast
 - talk to {npc:Tavakai}, {tp} to {zone:G4_TOWN}

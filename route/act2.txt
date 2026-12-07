@@ -74,6 +74,7 @@
 - enter {zone:G2_4_3}
 
 ## G2_4_3
+- ? level target: 22 on entry
 - ? elemental offering: {ring} and {rune} for your lowest res
 - kill {boss:Azarian}, the Water Goddess: {quest:Essence of Water}
   - walk to the far edge of her bed, Esc twice, then talk
@@ -112,6 +113,7 @@
 - enter {zone:G2_9_2}
 
 ## G2_9_2
+- ? level target: 25 on entry
 - Sisters of Garukhan shrine: {reward:+10% lightning res}
 - kill {boss:Tor Gul}: never stand in the flame breath
 - {tp} to {zone:G2_TOWN}
