@@ -113,7 +113,7 @@
 ## G3_12
 - floor 1: stairs mostly in the far corner past the sun; floor 2: Pounce over the crack
 - kill {boss:Ketzuli}: {skill}
-- {tp} on Alva's first line to {zone:G3_TOWN}
+- {tp} once Alva says "offering", to {zone:G3_TOWN}
 
 ## G3_TOWN
 - {npc:Alva}: through the gateway, take the stairs to {zone:G3_14}

@@ -21,7 +21,7 @@
 
 ## G4_2_2
 - free the prisoner, kill {boss:Omniphobia}
-  - the loot boat blows up when your character says so
+  - your character warns you just before the loot boat blows up
 - {tp} to {zone:G4_TOWN}
 
 ## G4_TOWN

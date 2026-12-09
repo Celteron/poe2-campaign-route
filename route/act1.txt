@@ -2,8 +2,10 @@
 
 ## G1_1
 - ? starter weapon in your bag, {cp} respawn by the {npc:Wounded Man}: a second weapon
+  - casters can skip him, the starter gems work without a weapon
 - kill {boss:The Bloated Miller}
   - fight from a corner, drink a flask for his big slam
+  - kill him far from the town gate: you slip through before the barrier lifts
 - enter {zone:G1_TOWN}
 
 ## G1_TOWN
@@ -44,18 +46,18 @@
 - {wp} to {zone:G1_6}
 
 ## G1_6
+- {npc:Una} sings the roots away: walk to the {cp} close by, then go through
 - ? kill {boss:The Rotten Druid}: {support}
   - his room has a {cp}, mostly next to the cemetery exit
-- {npc:Una} sings the roots away: {cp} respawn to skip the wait
 - enter {zone:G1_7}
 
 ## G1_7
 - take the {wp}, hug the wall to find all three gates
+- ? sarcophagus {ring}: transmute it right away
 - enter {zone:G1_9}
 
 ## G1_9
 - ? haunted treasure: kill the ghost before you open it
-- ? sarcophagus {ring}: transmute it right away
 - kill {boss:Asinia} {cp}: {quest:Key Piece}
 - enter {zone:G1_7}
 
@@ -118,6 +120,7 @@
 - floor 1, outer ring: kill {boss:Candlemass} {cp}: {reward:+20 life}
 - floor 3: kill {boss:Count Geonor}
   - roll behind his sword swings, keep him mid-arena; bring cold res
+  - a shield blocks his freezing beams, also one in weapon set 2
 - {tp} to {zone:G1_TOWN}
 
 ## G1_TOWN

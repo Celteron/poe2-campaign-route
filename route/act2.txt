@@ -14,9 +14,11 @@
 ## G2_10_1
 - ? {artificer} in one of the two open areas along the wall
 - after each bridge, cross the open area diagonally
+  - decoy bridges end in dead ends, the right one has a {cp} just before it
 - enter {zone:G2_10_2}
 
 ## G2_10_2
+- ? essence of insulation: easy fire res for Rudja
 - follow the joined rail tracks, kill {boss:Rudja}
   - {cp} respawn instead of riding the lift; bring fire res
 - talk to {npc:Risu}, {tp} to {zone:G2_TOWN}
@@ -28,8 +30,9 @@
 
 ## G2_2
 - ? bell chest guarded by spiders: {skill}
+- ? follow the parchment to {boss:Balbala}: her Barya opens the first ascendancy early
+  - most builds skip her and ascend at 28 with the Deshar Barya
 - always take the stairs up, the blank-wall branch is the exit
-  - parchment leads to Balbala: skip her, ascend at 28 with the Deshar Barya
 - enter {zone:G2_3}
 
 ## G2_3
@@ -97,6 +100,7 @@
 ## G2_TOWN
 - {npc:Zarka}: {support:1} and the {quest:Horn}
 - desert map to {zone:G2_2}, sound the horn there
+  - the horn is at the front of the caravan
 - talk to {npc:Asala}, desert map: {zone:G2_8}
 
 ## G2_8
@@ -133,7 +137,7 @@
 ## G2_12
 - kill {boss:Jamanra}
   - Raise Shield or roll through his big attack
-  - two magic packs at one {cp}: respawn there if you are under 28
+  - under 28: Ctrl+click the {wp} for a new instance and clear it again, respawns keep packs dead
 - talk to {npc:Asala}, {tp} to {zone:G2_TOWN}
 
 ## G2_TOWN
