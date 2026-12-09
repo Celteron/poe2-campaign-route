@@ -27,6 +27,7 @@
 - follow the stream upstream to {zone:G1_5}
 
 ## G1_5
+- ? level target: 4 for the Rust King
 - ? click every weapon rack: martial weapon bases
 - activate 3 obelisks, kill {boss:The Rust King}
   - obelisks hum off-screen; a bump-out near the start means all three are on the centre island
@@ -117,6 +118,7 @@
   - one way from the start is a dead end
 
 ## G1_15
+- ? level target: 12 to 13 by the end of the act, 14 if your build is weak
 - floor 1, outer ring: kill {boss:Candlemass} {cp}: {reward:+20 life}
 - floor 3: kill {boss:Count Geonor}
   - roll behind his sword swings, keep him mid-arena; bring cold res
