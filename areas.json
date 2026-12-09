@@ -112,6 +112,16 @@
 		"act": 2,
 		"level": 21
 	},
+	"ABYSS_INTRO": {
+		"name": "Lightless Passage",
+		"act": 2,
+		"level": 22
+	},
+	"ABYSS_HUB": {
+		"name": "The Well of Souls",
+		"act": 2,
+		"level": 22
+	},
 	"G2_5_2": {
 		"name": "The Bone Pits",
 		"act": 2,
