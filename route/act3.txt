@@ -112,6 +112,7 @@
 
 ## G3_12
 - floor 1: stairs mostly in the far corner past the sun; floor 2: Pounce over the crack
+  - floor 1: at the sun circle in the middle, cracks in the floor point to the exit
 - kill {boss:Ketzuli}: {skill}
 - {tp} once Alva says "offering", to {zone:G3_TOWN}
 
