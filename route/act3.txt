@@ -14,6 +14,7 @@
 - ? camp chest: rare gloves
 - kill {boss:Mighty Silverfist}: {reward:+2 weapon set points}
   - badly placed? {cp} respawn resets him
+  - he is mostly near the middle of the zone
 - follow the snakes on the ground to {zone:G3_4}
 
 ## G3_4
@@ -128,11 +129,13 @@
 
 ## G3_16
 - stab the heart at the altar on an alcove edge: {reward:+2 weapon set points}
+  - {cp} respawn right after the stab to skip the animation
 - follow the red canal to {zone:G3_17}
 
 ## G3_17
 - kill {boss:Doryani}: bring lightning res, run circles in phase 2
   - three mazes joined by bridges, he is across from the entrance
+  - freeze him before he loses 10% life, then burst him to half: skips the laser phase
 - {tp} to {zone:G3_TOWN}
 
 ## G3_TOWN
