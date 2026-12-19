@@ -1,0 +1,98 @@
+# Act 5
+
+## G5_1
+- free {npc:Cedrus} at the city walls
+- kill {boss:Odyg}
+  - roll sideways from his charge, walk around the fire walls
+- ? rare admiral: key for a locked chest on The Fair Marylene
+- follow {npc:Cedrus} to {zone:G5_TOWN}
+
+## G5_TOWN
+- {npc:Elwynian}: water supply quest
+- enter {zone:G5_2}
+
+## G5_2
+- no {wp} here: push on to {zone:G5_3_1}
+- ? {boss:Ursea}: area boss
+
+## G5_3_1
+- {wp}, find the waterwheel room: destroy the roach nests
+- kill {boss:The Vermin Lord}
+  - stay off his front, roll out of the rolling slam
+- enter {zone:G5_5}
+
+## G5_5
+- {wp}, summon {npc:Cedrus}: the door to the arena opens
+- enter {zone:G5_6}
+
+## G5_6
+- kill {boss:Thrax}: fire res, roll when the ball flashes red
+- take {npc:Veronica} along, {tp} to {zone:G5_TOWN}
+
+## G5_TOWN
+- {npc:Elwynian}: {quest:Mysterious Vial}, {reward:+5% max life}
+- hand in Veronica, read the book: {reward:+2 weapon set points}
+- {wp} to {zone:G5_5}, enter {zone:G5_7}
+
+## G5_7
+- {wp}, find the Temple of Innocence
+- summon {npc:Cedrus} and the {npc:Hooded One}, talk to {npc:Innocence}
+- ? {boss:Phanos}: fire res
+- ? ring of statues: chest puzzle
+- enter {zone:G5_8_1}
+
+## G5_8_1
+- {wp}, ? {boss:Caelus}
+- the side door is the only way into {zone:G5_8_2}: do it now
+
+## G5_8_2
+- summon {npc:Elwynian}, break the Heart of the Blight
+- kill {boss:Blighted Revulsion}: {quest:Gemcrust Skull}, {reward:+40 spirit}
+- {tp} to {zone:G5_TOWN}
+
+## G5_TOWN
+- {npc:Elwynian}: {skill:14}
+- {wp} to {zone:G5_8_1}, enter {zone:G5_9}
+
+## G5_9
+- {wp}, find the way to {zone:G5_10}
+- ? hedge maze and side rooms: optional
+
+## G5_10
+- {wp}, summon {npc:Cedrus} and {npc:Elwynian} at the gate
+- enter {zone:G5_11}
+
+## G5_11
+- {wp}, find four busts, put them on the plinths in the dining hall
+- kill {boss:Siro}
+- enter {zone:G5_12}
+
+## G5_12
+- {wp}, ? {npc:Rafe} in the prison: rat eater side quest
+- enter {zone:G5_4} by its side door
+  - the Fallen Estates have the other door
+
+## G5_4
+- kill {boss:Armando}: fire res, step out of the spotlight
+- read the book: {reward:+2 weapon set points}, 5 Rogue's Markers
+- {wp} to {zone:G5_12}, enter {zone:G5_13}
+
+## G5_13
+- {wp}, call {npc:Cedrus} for the ceremony, talk to {npc:Essie}
+- kill {boss:Paulius}
+- talk to {npc:Innocence} and the {npc:Hooded One}
+- enter {zone:G5_14}
+
+## G5_14
+- {wp}, kill {boss:Nero}: walk out of his orb's pull
+- enter {zone:G5_15}
+
+## G5_15
+- {wp}, kill {boss:Magnus}: cold res
+- pull the lever at the Sea Gate, enter {zone:G5_16}
+
+## G5_16
+- {wp}, talk to the {npc:Hooded One}
+- kill {boss:Lumerius}: lightning res first, then fire
+  - about twice the life of the other act bosses
+- enter {zone:G6_TOWN}

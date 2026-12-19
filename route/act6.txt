@@ -1,0 +1,48 @@
+# Act 6
+
+## G6_TOWN
+- talk to the {npc:Hooded One}, enter {zone:G6_1}
+
+## G6_1
+- {wp}, talk to the {npc:Hooded One}: three dreams, any order
+- enter {zone:G6_2}
+
+## G6_2
+- kill {boss:Asala}: cold res
+- open the cocoon, talk to {npc:Asala}
+- ? free {npc:Kaladi}: pick a unique
+- {wp} to {zone:G6_1}
+
+## G6_1
+- enter {zone:G6_3}
+
+## G6_3
+- kill {boss:Doryani}: lightning res, then fire
+- open the cocoon, talk to {npc:Doryani}
+- {wp} to {zone:G6_1}
+
+## G6_1
+- enter {zone:G6_4}
+
+## G6_4
+- kill {boss:Tavakai}: armour or evasion, stay off the jade ground
+- open the cocoon, talk to {npc:Tavakai}
+- {wp} to {zone:G6_1}
+
+## G6_1
+- talk to the {npc:Hooded One}, enter {zone:G6_5}
+
+## G6_5
+- {wp}, kill {boss:Oriana} in the church: {reward:+2 weapon set points}
+  - roll out of World Splitter
+- enter {zone:G6_6_1}
+
+## G6_6_1
+- {wp}, take the essences on the way
+- enter {zone:G6_6_2}
+
+## G6_6_2
+- ? open the strongboxes before the fight
+- kill {boss:The Beast}: all res capped, mostly physical, three forms
+- talk to {npc:Doryani}, world map to the Ziggurat Refuge
+  - a second +2 weapon set book after the Beast is reported, not checked yet

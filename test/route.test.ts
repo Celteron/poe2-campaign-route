@@ -30,7 +30,7 @@ test("every zone of the campaign is part of the route", () => {
 test("the last page says where the route ends", () => {
 	const last = route.pages.at(-1);
 	const text = last?.steps.flatMap((step) => step.segments.map((s) => (s.kind === "text" ? s.text : ""))).join("");
-	assert.match(text ?? "", /act 5/i);
+	assert.match(text ?? "", /ziggurat refuge/i);
 });
 
 test("the browser build compiles the joined source to the same route", async () => {

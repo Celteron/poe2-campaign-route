@@ -20,7 +20,7 @@ The route is read in an overlay while playing, so every line has to earn its pla
 
 ## Acts 5 and 6
 
-Not in yet. A good first pull request: an `areas.json` entry per zone with code, name, act and area level from your `Client.txt`, and a `route/act5.txt` with one card per zone. Rough is fine; others will refine it.
+A first draft is in, written from guides and not checked in game yet. Good first pull requests: zone codes and area levels from your `Client.txt`, layout tells that hold for every layout, and which rewards need a town visit.
 
 ## Before you open a pull request
 

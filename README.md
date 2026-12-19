@@ -9,7 +9,7 @@ An open, community-maintained route through the Path of Exile 2 campaign. One ca
 ## Status
 
 - Acts 1–4, written for 0.5.5. To be re-checked against the 1.0 patch notes and in-game.
-- Acts 5 and 6 (1.0, 11 Dec 2026) are not in yet. Help is very welcome.
+- Acts 5 and 6 (1.0, 11 Dec 2026) are a first draft from guides, not checked in game yet. Fixes are very welcome.
 - The Interludes are gone in 1.0, so they are not part of the route.
 - **Gem levels are under construction.** Reward levels come from poe2db and are not all checked in game yet, the "level N gems drop from here" note on a card is worked out from the zone level. If one is wrong, fix it in a pull request or say so in the [gem level issue](https://github.com/Celteron/poe2-campaign-route/issues?q=is%3Aissue+is%3Aopen+gem).
 

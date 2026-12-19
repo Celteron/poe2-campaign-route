@@ -119,5 +119,5 @@
 - talk to {npc:Tavakai}, {tp} to {zone:G4_TOWN}
 
 ## G4_TOWN
-- end of Act 4: Act 5 and 6 of 1.0 are not in the route yet
-- help add them: github.com/Celteron/poe2-campaign-route
+- talk to the {npc:Hooded One}
+- {npc:Makoru}: sail to {zone:G5_1}
