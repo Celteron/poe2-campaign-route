@@ -1,6 +1,6 @@
 {
 	"name": "poe2-campaign-route",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"private": true,
 	"description": "Open, community-maintained Path of Exile 2 campaign route, compiled to JSON for overlays and other tools",
 	"license": "MIT",

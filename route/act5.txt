@@ -1,9 +1,10 @@
 # Act 5
 
 ## G5_1
-- free {npc:Cedrus} at the city walls
+- free {npc:Cedrus} at the city walls: head inland from the shore
 - kill {boss:Odyg}
   - roll sideways from his charge, walk around the fire walls
+  - the way to the Hideaway opens once he is dead
 - ? rare admiral: key for a locked chest on The Fair Marylene
 - follow {npc:Cedrus} to {zone:G5_TOWN}
 
@@ -23,6 +24,7 @@
 
 ## G5_5
 - {wp}, summon {npc:Cedrus}: the door to the arena opens
+- ? {boss:The Profane Colossus}: area boss
 - enter {zone:G5_6}
 
 ## G5_6
@@ -30,8 +32,8 @@
 - take {npc:Veronica} along, {tp} to {zone:G5_TOWN}
 
 ## G5_TOWN
-- {npc:Elwynian}: {quest:Mysterious Vial}, {reward:+5% max life}
-- hand in Veronica, read the book: {reward:+2 weapon set points}
+- {npc:Elwynian}: {quest:Mysterious Vial}, drink it: {reward:+5% max life}
+- give Veronica to {npc:Cedrus}, read the book: {reward:+2 weapon set points}
 - {wp} to {zone:G5_5}, enter {zone:G5_7}
 
 ## G5_7
@@ -39,6 +41,7 @@
 - summon {npc:Cedrus} and the {npc:Hooded One}, talk to {npc:Innocence}
 - ? {boss:Phanos}: fire res
 - ? ring of statues: chest puzzle
+  - a click flips that statue and both neighbours
 - enter {zone:G5_8_1}
 
 ## G5_8_1
@@ -47,7 +50,9 @@
 
 ## G5_8_2
 - summon {npc:Elwynian}, break the Heart of the Blight
-- kill {boss:Blighted Revulsion}: {quest:Gemcrust Skull}, {reward:+40 spirit}
+- kill {boss:Blighted Revulsion}: {quest:Gemcrust Skull}
+- use the skull from your bag: {reward:+40 spirit}
+  - the only spirit in this act
 - {tp} to {zone:G5_TOWN}
 
 ## G5_TOWN
@@ -64,6 +69,7 @@
 
 ## G5_11
 - {wp}, find four busts, put them on the plinths in the dining hall
+  - two on each floor
 - kill {boss:Siro}
 - enter {zone:G5_12}
 
@@ -94,5 +100,6 @@
 ## G5_16
 - {wp}, talk to the {npc:Hooded One}
 - kill {boss:Lumerius}: lightning res first, then fire
+  - some slams can't be blocked: dodge roll
   - about twice the life of the other act bosses
 - enter {zone:G6_TOWN}

@@ -39,14 +39,11 @@
 
 ## G1_4
 - set the spikes in the tree, break the 3 seals
-- {tp} to {zone:G1_TOWN}
-
-## G1_TOWN
-- {npc:Una}
 - {wp} to {zone:G1_6}
+  - no town trip needed for {npc:Una} since 1.0
 
 ## G1_6
-- {npc:Una} sings the roots away: walk to the {cp} close by, then go through
+- summon {npc:Una}, she sings the roots away: walk to the {cp} close by, then go through
 - ? kill {boss:The Rotten Druid}: {support}
   - his room has a {cp}, mostly next to the cemetery exit
 - enter {zone:G1_7}

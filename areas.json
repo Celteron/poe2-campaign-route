@@ -135,22 +135,22 @@
 	"G2_4_2": {
 		"name": "The Lost City",
 		"act": 2,
-		"level": 22
+		"level": 24
 	},
 	"G2_4_3": {
 		"name": "Buried Shrines",
 		"act": 2,
-		"level": 23
+		"level": 25
 	},
 	"G2_6": {
 		"name": "Valley of the Titans",
 		"act": 2,
-		"level": 21
+		"level": 25
 	},
 	"G2_7": {
 		"name": "The Titan Grotto",
 		"act": 2,
-		"level": 22
+		"level": 26
 	},
 	"G2_8": {
 		"name": "Deshar",
@@ -173,7 +173,7 @@
 		"level": 30
 	},
 	"G2_12": {
-		"name": "The Dreadnought",
+		"name": "Dreadnought",
 		"act": 2,
 		"level": 31
 	},
@@ -207,7 +207,7 @@
 		"level": 36
 	},
 	"G3_10_AIRLOCK": {
-		"name": "Temple of Chaos",
+		"name": "The Temple of Chaos",
 		"act": 3,
 		"level": 38
 	},
@@ -283,37 +283,37 @@
 	"G4_5_1": {
 		"name": "Abandoned Prison",
 		"act": 4,
-		"level": 46
+		"level": 47
 	},
 	"G4_5_2": {
 		"name": "Solitary Confinement",
 		"act": 4,
-		"level": 47
+		"level": 48
 	},
 	"G4_7": {
 		"name": "Shrike Island",
 		"act": 4,
-		"level": 46
+		"level": 48
 	},
 	"G4_1_1": {
 		"name": "Isle of Kin",
 		"act": 4,
-		"level": 46
+		"level": 49
 	},
 	"G4_1_2": {
 		"name": "Volcanic Warrens",
 		"act": 4,
-		"level": 47
+		"level": 50
 	},
 	"G4_3_1": {
 		"name": "Whakapanu Island",
 		"act": 4,
-		"level": 46
+		"level": 50
 	},
 	"G4_3_2": {
 		"name": "Singing Caverns",
 		"act": 4,
-		"level": 47
+		"level": 51
 	},
 	"G4_11_1A": {
 		"name": "Ngakanu",
@@ -322,12 +322,12 @@
 	"G4_4_1": {
 		"name": "Eye of Hinekora",
 		"act": 4,
-		"level": 46
+		"level": 51
 	},
 	"G4_4_2": {
 		"name": "Halls of the Dead",
 		"act": 4,
-		"level": 47
+		"level": 52
 	},
 	"G4_4_3": {
 		"name": "Trial of the Ancestors",
@@ -460,12 +460,12 @@
 	"G6_3": {
 		"name": "Doryani's Dream",
 		"act": 6,
-		"level": 61
+		"level": 62
 	},
 	"G6_4": {
 		"name": "Tavakai's Dream",
 		"act": 6,
-		"level": 61
+		"level": 63
 	},
 	"G6_5": {
 		"name": "Oriana's Dream",

@@ -45,4 +45,5 @@
 - ? open the strongboxes before the fight
 - kill {boss:The Beast}: all res capped, mostly physical, three forms
 - talk to {npc:Doryani}, world map to the Ziggurat Refuge
-  - a second +2 weapon set book after the Beast is reported, not checked yet
+- read the second book: {reward:+2 weapon set points}
+  - easy to forget: check your bag, else ask {npc:Doryani}

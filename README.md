@@ -8,8 +8,9 @@ An open, community-maintained route through the Path of Exile 2 campaign. One ca
 
 ## Status
 
-- Acts 1–4, written for 0.5.5. To be re-checked against the 1.0 patch notes and in-game.
-- Acts 5 and 6 (1.0, 11 Dec 2026) are a first draft from guides, not checked in game yet. Fixes are very welcome.
+- Covers 1.0, all six acts.
+- Zone codes and area levels were checked against the `Client.txt` of a 1.0 run. Acts 1–4 layout hints were written for 0.5.5.
+- Acts 5 and 6 are new: tactics and layout hints come from guides and videos and have seen little play. Fixes are very welcome.
 - The Interludes are gone in 1.0, so they are not part of the route.
 - **Gem levels are under construction.** Reward levels come from poe2db and are not all checked in game yet, the "level N gems drop from here" note on a card is worked out from the zone level. If one is wrong, fix it in a pull request or say so in the [gem level issue](https://github.com/Celteron/poe2-campaign-route/issues?q=is%3Aissue+is%3Aopen+gem).
 
@@ -66,7 +67,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [AI policy](AI_POLICY.md).
 
 ## Sources and credits
 
-Paraphrased from public guides and runs, nothing copied: Angormus, GuyThatDies, Zizaran, P4wnyhof, CrimsonCasts, CyclonDefinitiv, Keyson, Lolcohol, Kripparrian, XTheFarmerX, Maxroll, poe2db, poe2way and community checklists. Zone order follows Angormus.
+Paraphrased from public guides and runs, nothing copied: Angormus, GuyThatDies, Zizaran, P4wnyhof, CrimsonCasts, CyclonDefinitiv, Keyson, Lolcohol, Kripparrian, XTheFarmerX, Devotika, Maxroll, poe2db, poe2way, outputlag, timesaver.gg, games.gg, the 1.0 patch notes and community checklists. Zone order follows Angormus.
 
 Path of Exile 2 is a trademark of Grinding Gear Games. This project is not affiliated with or endorsed by Grinding Gear Games.
 
